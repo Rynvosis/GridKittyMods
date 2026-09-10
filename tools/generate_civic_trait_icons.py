@@ -1,12 +1,14 @@
 #!/home/ryn/pyflex/bin/python3
-"""Civic & trait icon generator, driven entirely by assets/civic-icons/used_icons.csv.
+"""Civic & trait icon generator, driven entirely by assets/civic-trait-icons/used_icons.csv.
+
+Covers both civic icons and trait icons; the row's `type` column selects which.
 
 The CSV is the single source of truth: each row is one icon to generate. Add, edit, or
-remove rows by hand (or via the stellaris-civic-icon skill) and rerun this script to
-regenerate everything — no other state is kept.
+remove rows by hand (or via the stellaris-civic-trait-icon skill) and rerun this script to
+regenerate everything, no other state is kept.
 
 CSV columns: icon_name,id,mod,type,scheme_or_category,glyph_size,offset_x,offset_y,alpha_gamma,invert
-- icon_name          basename (no .svg) to search for under assets/civic-icons/game-icons/
+- icon_name          basename (no .svg) to search for under assets/civic-trait-icons/game-icons/
 - id                 civic_* or trait_* identifier, also the output DDS filename
 - mod                target mod directory (gk_ec, gk_raiding, ...)
 - type               civic | trait — selects background set, canvas size, and output path
@@ -20,7 +22,7 @@ CSV columns: icon_name,id,mod,type,scheme_or_category,glyph_size,offset_x,offset
 - invert             optional 1/yes to negate the glyph alpha (figure/ground swap): the
                      glyph becomes negative space knocked out of a filled tinted disc.
 
-Usage: tools/generate_civic_icons.py [--preview]
+Usage: tools/generate_civic_trait_icons.py [--preview]
   --preview   write upscaled PNGs to /tmp/civic_icon_previews/ instead of real DDS files
   (no flag)   write the real DDS files into each mod's gfx/interface/icons/... tree
 """
@@ -34,8 +36,7 @@ import tempfile
 from pathlib import Path
 
 MOD_ROOT = Path(__file__).resolve().parent.parent
-ASSETS = MOD_ROOT / "assets" / "civic-icons"
-TRAIT_ASSETS = MOD_ROOT / "assets" / "trait-icons"
+ASSETS = MOD_ROOT / "assets" / "civic-trait-icons"
 SVG_ROOT = ASSETS / "game-icons" / "icons" / "000000" / "transparent" / "1x1"
 REGISTRY = ASSETS / "used_icons.csv"
 PREVIEW_DIR = Path("/tmp/civic_icon_previews")
@@ -138,7 +139,7 @@ def resolve_background(row):
         if tint is None:
             print(f"  ! no tint recorded for trait category '{category}' for {row['id']} — skipping", file=sys.stderr)
             return None
-        bg = TRAIT_ASSETS / "backgrounds" / filename
+        bg = ASSETS / "trait-backgrounds" / filename
         return bg, tint, TRAIT_CANVAS, int(row["glyph_size"] or TRAIT_DEFAULT_GLYPH_SIZE)
     else:
         print(f"  ! unknown type '{row['type']}' for {row['id']} — skipping", file=sys.stderr)
