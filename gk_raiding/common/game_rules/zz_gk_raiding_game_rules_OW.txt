@@ -1,4 +1,4 @@
-# Version last updated: 4.4.3
+# Version last updated: 4.5.2
 # Overwrite: can_orbital_bombard — adds gk_privateer_raiders country type
 # Overwrite: should_abduct_pop_group — adds gk_can_abduct_pop_group check
 
@@ -36,7 +36,10 @@ can_orbital_bombard = {
 				is_country_type = cybrex_empire
 				is_country_type = abandoned_hatchery
 				AND = {
-					is_country_type = awakened_marauders
+					OR = {
+						is_country_type = awakened_marauders
+						is_country_type = mechanocalibrator
+					}
 					ROOT.CONTROLLER = { is_hostile = prev }
 				}
 			}

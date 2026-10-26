@@ -1,3 +1,7 @@
+### Compatibility
+
+- Updated for Stellaris 4.5.2.
+
 ### Raiding Focus
 
 - **Token Abduction** (new focus): takes at most 5% of a target's population and never escalates. Once you hit the cap, your only move is switching to plundering. Finishing a raid pays you 12 months of unity income.

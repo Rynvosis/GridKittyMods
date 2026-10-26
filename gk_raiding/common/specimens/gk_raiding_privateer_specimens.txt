@@ -120,7 +120,6 @@ gk_privateer_bio_vial = {
 	}
 
 	resources = {
-		category = specimens
 		produces = {
 			society_research = 5
 		}

@@ -1,4 +1,4 @@
-# Version last updated: 4.4.3
+# Version last updated: 4.5.2
 # Overwrites: enclave.2, enclave.205
 # Re-derived from CURRENT vanilla 4.4.1 (overlord_enclaves_events.txt) with the
 #   mod's privateer deltas re-applied on top. Event bodies are copied VERBATIM
@@ -422,6 +422,7 @@ country_event = {
 		allow = {
 			custom_tooltip = {
 				fail_text = enclave.205.tooltip.a
+				success_text = enclave.205.tooltip.aa
 				event_target:mercenary_enclave_country = {
 					NOT = {
 						any_owned_fleet = {
@@ -436,10 +437,11 @@ country_event = {
 			}
 			custom_tooltip = {
 				fail_text = enclave.205.tooltip.b
+				success_text = enclave.205.tooltip.bb
 				event_target:mercenary_enclave_country = {
 					any_owned_fleet = {
 						is_ship_class = shipclass_military
-						NOT = { any_controlled_ship = { is_damaged = yes } }
+						NOT = { any_controlled_ship = { is_damaged 	= yes } }
 						fleet_power >= 500
 					}
 				}

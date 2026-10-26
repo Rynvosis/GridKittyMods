@@ -1,6 +1,6 @@
-# Version last updated: 4.4.4
+# Version last updated: 4.5.2
 # Overwrite of vanilla waystation_pirate_hideout (common/starbase_modules/00_waystation_modules.txt).
-# Changed: added one triggered_station_modifier granting tr_2 Void Reavers +50% colony collection.
+# Changed: added one triggered_station_modifier granting tr_2 Void Reavers a flat +1.5% colony collection.
 # Everything else is verbatim vanilla.
 waystation_pirate_hideout = {
 	icon = "GFX_waystation_pirate_hideout"
@@ -34,7 +34,11 @@ waystation_pirate_hideout = {
 	collected_colony_resources = {
 		collection_type = steal
 		all = {
-			NOT = { from.owner = { is_same_value = root.owner } }
+			NOT = {
+				from.owner = {
+					is_same_value = root.owner
+				}
+			}
 		}
 	}
 
@@ -48,7 +52,9 @@ waystation_pirate_hideout = {
 			owner? = {
 				any_owned_fleet = {
 					is_waystation_ship = yes
-					starbase = { has_starbase_module = waystation_reaver_stronghold }
+					starbase? = {
+						has_starbase_module = waystation_reaver_stronghold
+					}
 				}
 			}
 		}
