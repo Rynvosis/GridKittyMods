@@ -52,7 +52,7 @@ Fleets exempt from MIA:
 ### Share Contact button
 Button added to the diplomacy view via `interface/diplomacy_view.gui` (OW of vanilla). Fires button_effect `gk_utils_share_contact_button` which opens a paginated event picker (9 per page) → confirmation window showing the selected empire's portrait → grants `establish_communications` on confirm.
 
-**Overwrites:** `interface/diplomacy_view.gui` — adds an `effectButtonType` below the diplomatic actions list. Must be kept in sync with vanilla updates.
+**Overwrites:** `interface/diplomacy_view.gui` (synced to 4.5.2) — adds an `effectButtonType` below the diplomatic actions list. Must be kept in sync with vanilla updates.
 
 ### `gk_utils_contact_build_page`
 Country scope. Populates `event_target:gk_contact_0` through `gk_contact_8` with empires the actor knows but `event_target:gk_contact_target` does not. Uses `gk_contact_page` variable for pagination offset. Sets `gk_contact_total`, `gk_contact_page_count`, and `gk_contact_next_start`.
