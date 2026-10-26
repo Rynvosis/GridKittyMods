@@ -133,6 +133,11 @@ ethic_individualist = {
 			NOR = {
 				is_country_type = default
 				is_individualist = yes
+				has_ethic = ethic_gestalt_consciousness # No governing ethic
+				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
+					modifier = pop_government_ethic_attraction
+					value <= -1
+				}
 				AND = {
 					is_country_type = primitive
 					has_country_flag = preftl_societal_enlightenment_pact
@@ -142,6 +147,7 @@ ethic_individualist = {
 					}
 				}
 			}
+			desc = FROM_EMPIRE
 		}
 		# Effects of indoctrination mission
 		modifier = {
@@ -152,6 +158,7 @@ ethic_individualist = {
 				has_observation_outpost = yes
 				observation_outpost_owner = { is_fanatic_individualist = yes }
 			}
+			desc = FROM_OBSERVER
 		}
 		modifier = {
 			factor = 5
@@ -161,11 +168,14 @@ ethic_individualist = {
 				has_observation_outpost = yes
 				observation_outpost_owner = { has_ethic = ethic_individualist }
 			}
+			desc = FROM_OBSERVER
 		}
 		modifier = {
 			factor = 2
-			is_country_type = default
-			is_individualist = no
+			hidden_trigger = {
+				is_country_type = default
+				is_individualist = no
+			}
 			has_faction = gk_ec_individualist
 		}
 		modifier = {
@@ -343,6 +353,11 @@ ethic_collectivist = {
 			NOR = {
 				is_country_type = default
 				is_collectivist = yes
+				has_ethic = ethic_gestalt_consciousness # No governing ethic
+				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
+					modifier = pop_government_ethic_attraction
+					value <= -1
+				}
 				AND = {
 					is_country_type = primitive
 					has_country_flag = preftl_societal_enlightenment_pact
@@ -352,6 +367,7 @@ ethic_collectivist = {
 					}
 				}
 			}
+			desc = FROM_EMPIRE
 		}
 		# Effects of indoctrination mission
 		modifier = {
@@ -362,6 +378,7 @@ ethic_collectivist = {
 				has_observation_outpost = yes
 				observation_outpost_owner = { is_fanatic_collectivist = yes }
 			}
+			desc = FROM_OBSERVER
 		}
 		modifier = {
 			factor = 5
@@ -371,11 +388,14 @@ ethic_collectivist = {
 				has_observation_outpost = yes
 				observation_outpost_owner = { has_ethic = ethic_collectivist }
 			}
+			desc = FROM_OBSERVER
 		}
 		modifier = {
 			factor = 2
-			is_country_type = default
-			is_collectivist = no
+			hidden_trigger = {
+				is_country_type = default
+				is_collectivist = no
+			}
 			has_faction = gk_ec_collectivist
 		}
 		modifier = {

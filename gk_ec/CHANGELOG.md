@@ -1,3 +1,8 @@
+Updated for Stellaris 4.5.2
+Collectivist and Individualist factions now use the 4.5 faction system, so promoting or suppressing them works the same way as for vanilla factions
+Collectivist and Individualist attraction now follows the 4.5 rules for empires without a governing ethic, and its tooltip lists where it comes from
+Resynced the ethics, Totalitarian faction, and capital building overwrites to 4.5.2, which also adds the council ethic attraction bonus from 4.4.6
+Fixed empire ethics being recalculated every day
 Resynced the Synthetic Evolution overwrite to 4.4.6, restoring the rival ascension perk and Synthetic Age checks that had gone missing from its potential block
 Added Shadow Board civic (megacorp): corporate counterpart to vanilla Shadow Council, with the same election, councilor skill, and intel bonuses
 Fixed the Algocracy government check throwing a script error for every rulerless country in the galaxy, such as enclaves, curators, and fallen empires

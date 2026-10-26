@@ -47,14 +47,14 @@
   gk_ec_collectivist_visual_ethic:0 "Collectivist"
 
   # Promoted/suppressed modifiers
-  gk_ec_promoted_individualist:0 "Promoted Individualist"
-  gk_ec_promoted_individualist_desc:0 "This faction has been officially promoted."
-  gk_ec_suppressed_individualist:0 "Suppressed Individualist"
-  gk_ec_suppressed_individualist_desc:0 "This faction has been officially suppressed."
-  gk_ec_promoted_collectivist:0 "Promoted Collectivist"
-  gk_ec_promoted_collectivist_desc:0 "This faction has been officially promoted."
-  gk_ec_suppressed_collectivist:0 "Suppressed Collectivist"
-  gk_ec_suppressed_collectivist_desc:0 "This faction has been officially suppressed."
+  promoted_individualist:0 "Individualism Promoted"
+  promoted_individualist_desc:0 "The §HIndividualist§! Ethic is being promoted by the government."
+  suppressed_individualist:0 "Individualism Suppressed"
+  suppressed_individualist_desc:0 "The §HIndividualist§! Ethic is being suppressed by the government."
+  promoted_collectivist:0 "Collectivism Promoted"
+  promoted_collectivist_desc:0 "The §HCollectivist§! Ethic is being promoted by the government."
+  suppressed_collectivist:0 "Collectivism Suppressed"
+  suppressed_collectivist_desc:0 "The §HCollectivist§! Ethic is being suppressed by the government."
 
   ## Individualist Faction — Demands ##
 
