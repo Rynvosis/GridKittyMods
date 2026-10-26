@@ -4,4 +4,4 @@ tags={
 	"Gameplay"
 }
 name="GK Ascension Pacing"
-supported_version="v4.4.*"
+supported_version="v4.5.*"

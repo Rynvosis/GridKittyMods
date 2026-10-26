@@ -19,7 +19,7 @@ genetic_ascension_situation = {
 		stage_1 = {
 			icon = GFX_situation_stage_1
 			icon_background = GFX_situation_stage_frame_blue
-			end = 600
+			end = @biomorphosis_stage_1_end
 			on_first_enter = {
 				situation_event = { id = bio.5 days = 1 }
 			}
@@ -28,7 +28,7 @@ genetic_ascension_situation = {
 		stage_2 = {
 			icon = GFX_situation_stage_2
 			icon_background = GFX_situation_stage_frame_blue
-			end = 1200
+			end = @biomorphosis_stage_2_end
 			on_first_enter = {
 				situation_event = { id = bio.10 }
 			}
@@ -37,7 +37,7 @@ genetic_ascension_situation = {
 		stage_3 = {
 			icon = GFX_situation_stage_3
 			icon_background = GFX_situation_stage_frame_blue
-			end = 1800
+			end = @biomorphosis_end_value
 			on_first_enter = {
 				situation_event = { id = bio.15 }
 			}
@@ -339,7 +339,7 @@ genetic_ascension_situation_hive = {
 		stage_1 = {
 			icon = GFX_situation_stage_1
 			icon_background = GFX_situation_stage_frame_blue
-			end = 600
+			end = @biomorphosis_stage_1_end
 			on_first_enter = {
 				situation_event = { id = bio.25 days = 1 }
 			}
@@ -348,7 +348,7 @@ genetic_ascension_situation_hive = {
 		stage_2 = {
 			icon = GFX_situation_stage_2
 			icon_background = GFX_situation_stage_frame_blue
-			end = 1200
+			end = @biomorphosis_stage_2_end
 			on_first_enter = {
 				situation_event = { id = bio.30 }
 			}
@@ -357,7 +357,7 @@ genetic_ascension_situation_hive = {
 		stage_3 = {
 			icon = GFX_situation_stage_3
 			icon_background = GFX_situation_stage_frame_blue
-			end = 1800
+			end = @biomorphosis_end_value
 			on_first_enter = {
 				situation_event = { id = bio.35 }
 			}
