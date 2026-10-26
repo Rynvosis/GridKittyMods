@@ -18,6 +18,43 @@ gk_forward_base_raid_percentage = {
 	base = @gk_forward_base_raid_pct
 }
 
+# Forward Raiding Base tooltip: how many nearby systems hold a colony this base can raid.
+#
+# Evaluated in STARBASE scope from the building's custom_tooltip, via the GkForwardBaseTargetSystems
+# defined_text. Resolved live at render — no cached variable, no event target.
+#
+# num_neighbor_systems counts SYSTEMS, and its min_distance/max_distance are hyperlane hops (not the
+# max_jumps keyword the separate `distance` trigger uses). A true per-colony headcount would mean an
+# O(all planets) galaxy walk on every hover, which 00_script_values.txt:3 explicitly warns against, so
+# the tooltip reports systems and the loc is worded to match.
+#
+# trigger_scope = solar_system moves `this` to the base's system; `root` is unchanged and still the
+# starbase, which is what lets the limit reach root.owner for the non-ally test. Inside the limit,
+# `this` is the candidate system. Modelled on vanilla count_neighbor_shroud_seals
+# (07_script_values_shroud.txt:532) and num_owned_neighbor_systems (08_script_values_nomads.txt:421).
+#
+# max_distance matches the raid's @gk_forward_base_radius, and the base's own system is included
+# because the raid loop uses min_jumps = 0.
+gk_forward_base_target_systems = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = num_neighbor_systems
+		trigger_scope = solar_system
+		parameters = {
+			max_distance = @gk_forward_base_radius
+			limit = {
+				any_system_planet_colony = {
+					exists = owner
+					owner = {
+						gk_forward_base_valid_target_for = { RAIDER = root.owner }
+					}
+				}
+			}
+		}
+		mode = add
+	}
+}
+
 # floor(loser's ACQUIRED specimens / 9), min 1 — used by gk_steal_specimens on a surrender. Evaluated on
 # the raider; reads the loser's count via trigger_scope. Uses acquired_specimen_count (count of ACQUIRED
 # specimens — count_exhibit would undercount, since not all acquired specimens are exhibited).

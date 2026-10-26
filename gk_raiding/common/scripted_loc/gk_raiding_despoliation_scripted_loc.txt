@@ -1,0 +1,9 @@
+# GK Raiding Despoliation Scripted Localization
+
+# Forward Raiding Base tooltip: count of nearby systems holding a raidable colony.
+# Invoked Root-prefixed from the building's custom_tooltip, where Root = the starbase instance
+# (vanilla precedent: sm_cybrex_mining_hub_desc_modifier -> [Root.GetCybrexMiningHubEffect]).
+defined_text = {
+	name = GkForwardBaseTargetSystems
+	value = value:gk_forward_base_target_systems
+}

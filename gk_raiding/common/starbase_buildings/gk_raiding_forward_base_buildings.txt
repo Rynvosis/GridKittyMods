@@ -31,6 +31,11 @@ gk_forward_raiding_base = {
 		}
 	}
 
+	# Live per-instance count of nearby systems holding a raidable colony. Top-level custom_tooltip is
+	# scope-evaluated with Root = this starbase (vanilla: sm_cybrex_mining_hub_desc_modifier), which is
+	# what lets value:gk_forward_base_target_systems reach root.owner for the non-ally test.
+	custom_tooltip = gk_forward_raiding_base_tt
+
 	resources = {
 		category = starbase_buildings
 		cost = {

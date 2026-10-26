@@ -46,17 +46,27 @@ gk_can_be_plundered = {
 }
 
 # This = the candidate victim COUNTRY (the system/colony owner being checked).
-# Requires event_target:gk_forward_base_raider (the raiding country).
+# $RAIDER$ = the raiding country, passed as a scope (an event target during the raid tick, or
+# root.owner when evaluated from the starbase tooltip, where no event target exists).
+#
 # Valid forward-base raid target = any NON-ALLY: not the raider itself, and not a federation member /
 # defensive-pact partner / overlord-subject of the raider. No rival/at-war requirement — forward bases
-# skim any nearby non-ally colony.
+# raid any nearby non-ally colony.
+#
+# SINGLE SOURCE OF TRUTH. Both the monthly raid tick and the tooltip count route through this, so the
+# advertised target count cannot drift from what the raid actually hits.
+gk_forward_base_valid_target_for = {
+	NOT = { is_same_value = $RAIDER$ }
+	NOT = { is_in_federation_with = $RAIDER$ }
+	NOT = { has_defensive_pact = $RAIDER$ }
+	NOT = { is_overlord_to = $RAIDER$ }
+	NOT = { has_overlord = $RAIDER$ }
+}
+
+# Event-tick wrapper: reads the raider from the event target saved by gk_raiding_forward_base.1.
 gk_forward_base_valid_target = {
 	exists = event_target:gk_forward_base_raider
-	NOT = { is_same_value = event_target:gk_forward_base_raider }
-	NOT = { is_in_federation_with = event_target:gk_forward_base_raider }
-	NOT = { has_defensive_pact = event_target:gk_forward_base_raider }
-	NOT = { is_overlord_to = event_target:gk_forward_base_raider }
-	NOT = { has_overlord = event_target:gk_forward_base_raider }
+	gk_forward_base_valid_target_for = { RAIDER = event_target:gk_forward_base_raider }
 }
 
 # This = candidate target (loser) country. True when the target owns at least one STEALABLE relic — i.e.

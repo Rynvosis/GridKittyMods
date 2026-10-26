@@ -21,6 +21,7 @@
 ### Despoliation Traditions
 
 - **Forward Raiding Base** reworked. Rather than a steady 3% skim from every colony nearby, each non-ally colony within 3 systems now has a 1 in 12 chance of losing 60% of a month's output.
+- The Forward Raiding Base tooltip shows how many systems in range hold a colony it can raid.
 - The Void Reaver pirate-waystation buff is a flat +1.5% collection, the same as a Reaver Stronghold.
 
 ### Privateer Enclave

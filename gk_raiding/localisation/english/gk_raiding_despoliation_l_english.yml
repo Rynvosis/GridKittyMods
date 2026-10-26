@@ -9,6 +9,7 @@
  concept_gk_plunderer_desc:0 "An admiral trait that yields resources from raiding enemy worlds and destroyed enemy ships."
  sm_gk_forward_raiding_base:0 "Forward Raiding Base"
  sm_gk_forward_raiding_base_desc:0 "A staging post for raiding parties. Now and then a raiding party returns from a nearby colony that is not an ally of ours, carrying off a large share of a month's output."
+ gk_forward_raiding_base_tt:0 "Systems in range holding a colony we can raid: §Y[Root.GkForwardBaseTargetSystems]§!"
 
  concept_gk_privateer_enclave:0 "Privateer Enclave"
  concept_gk_privateer_enclave_desc:0 "When founding a §YMercenary Enclave§!, a §YPrivateer Enclave§! can be established instead.\n\nPrivateer Enclaves raid nearby empires, either autonomously or when hired by other empires, delivering dividends of £energy£ §YEnergy§!, £alloys£ §YAlloys§!, §YStrategic Resources§!, and occasionally captured §Yships§! or rare §Yspecimens§!."
