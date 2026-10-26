@@ -2,7 +2,7 @@
 # Purpose: widen phenotype trait gates (portrait_override) so gk cross-classified
 # portraits can take these vanilla traits. The ONLY intended deviation from vanilla
 # is each line marked '# gk_widen:'. Grep that tag to see every change.
-# Synced against vanilla v4.4.6. Re-sync: python3 tools/widen.py --regen
+# Synced against vanilla v4.5.2. Re-sync: python3 tools/widen.py --regen
 # Widened: trait_ductile
 # === gk header ends; below is current vanilla + lines marked '# gk_widen:' ===
 # Regular Traits that require Genetic Ascension
@@ -471,7 +471,7 @@ trait_drake_scaled = {
 	}
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				is_slave_or_better = yes
@@ -509,7 +509,7 @@ trait_voidling = {
 	custom_tooltip_with_modifiers = TRAIT_VOIDLING_EFFECT
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		# Energy Upkeep
 		upkeep = {
 			trigger = {
@@ -555,7 +555,6 @@ trait_tiyanki = {
 		potential = {
 			has_trait = trait_tiyanki
 		}
-
 		divide_over_pop_groups = no
 		bonus_pop_growth = @tiyanki_budding_rate
 	}

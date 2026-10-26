@@ -2,7 +2,7 @@
 # Purpose: widen phenotype trait gates (portrait_override) so gk cross-classified
 # portraits can take these vanilla traits. The ONLY intended deviation from vanilla
 # is each line marked '# gk_widen:'. Grep that tag to see every change.
-# Synced against vanilla v4.4.6. Re-sync: python3 tools/widen.py --regen
+# Synced against vanilla v4.5.2. Re-sync: python3 tools/widen.py --regen
 # Widened: trait_acidic_vascularity trait_brittle trait_camouflage trait_chromalogs trait_egg_laying trait_familial trait_flight trait_genetic_memory trait_hollow_bones trait_nascent_stage trait_permeable_skin trait_rooted trait_seasonal_dormancy trait_shelled trait_spare_organs trait_spatial_mastery
 # === gk header ends; below is current vanilla + lines marked '# gk_widen:' ===
 #############################
@@ -649,9 +649,9 @@ trait_genetic_memory = {
 	custom_tooltip = trait_genetic_memory_effect
 	triggered_planet_growth_habitability_modifier = {
 		potential = {
-			exists = planet
-			planet = {
+			planet? = {
 				is_colony = yes
+				is_under_colonization = no
 			}
 		}
 		pop_environment_tolerance = 0.005
@@ -814,7 +814,7 @@ trait_spare_organs = {
 	}
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				exists = owner
