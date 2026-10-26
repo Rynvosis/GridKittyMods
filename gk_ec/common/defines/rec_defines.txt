@@ -4,7 +4,3 @@ NGameplay = {
 	POLICY_YEARS						= 5
 	GOVERNMENT_COOLDOWN_YEARS			= 1
 }
-
-NSpecies = {
-	MIN_ETHIC_POINTS = 4
-}
