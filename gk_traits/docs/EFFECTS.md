@@ -4,7 +4,7 @@ Quick reference for all gameplay effects in the GK Traits mod. Keep this up to d
 
 ## Trait Access Gates
 
-Every gk trait is gated two ways at once, and a species needs only one of them to pass.
+Almost every gk trait is gated two ways at once, and a species needs only one of them to pass. The exception is the cybernetic suite, which uses the vanilla ascension gate instead; see **Cybernetic Traits** below.
 
 The **portrait leg** is the primary gate: a `portrait_override` list pulled in by inline script, so the trait is offered to anything wearing one of those portraits. The **override leg** is `species_class_override`, a second route for species that qualify by what they have become rather than by what they look like.
 
@@ -30,6 +30,57 @@ Vanilla's random-trait mechanics, Evolutionary Predators above all, select on a 
 Portrait cross-listing re-keys which DNA an empire banks: a species picked through our `inf1`-as-arthropoid set registers arthropoid DNA, not infernal, because vanilla keys that on `is_species_class` and never on portrait. Consistent, and not a bug.
 
 When the sheet changes a per-category portrait list, regenerate with `python3 tools/build_gate_lists.py`.
+
+## Cybernetic Traits
+
+`common/traits/gk_traits_cybernetic.txt` is a different animal from everything above, and the distinction is easy to lose.
+
+The Mechanist suite in `gk_traits_cyberbio_positive.txt` is **portrait**-gated: it reaches cybernetic, synthetic and machine portraits, and a species that merely looks the part qualifies. It is named Mechanist precisely because those portraits are not mechanical yet.
+
+The cybernetic suite is **ascension**-gated. Its traits carry `category = cyborg` and sit behind vanilla's own `can_add_cybernetic_traits` / `can_remove_cybernetic_traits` (`common/scripted_triggers/05_scripted_triggers_traits.txt:237`), which already require `trait_cybernetic` plus the Integrated Anatomy tradition. Nothing else is needed, and the gk overlay inline scripts must **not** be attached: `gk_portraits_cyber` or `gk_class_override_cyber` on one of these would hand it to species that never cyberised.
+
+One file holds the whole suite; it is not split by polarity the way the portrait-gated files are.
+
+These traits are not DLC content. Only 19 of the 42 traits in vanilla `10_species_traits_cyborg.txt` carry `host_has_dlc = "The Machine Age"`; the other 23 are base game, and so are ours. No `host_has_dlc` line belongs on them.
+
+### Nerve stapling, and the `can_think` chain
+
+`trait_gk_cyborg_nerve_stapled` ("Neural Staples") is a 1:1 port of vanilla `trait_nerve_stapled`, which is otherwise unreachable on the cybernetic path because vanilla gates it behind `can_do_advanced_gene_modding`.
+
+The important part is not in the trait block at all. Nerve stapling's real effect comes from one vanilla scripted trigger, which we overwrite in `common/scripted_triggers/zz_gk_traits_00_scripted_triggers_OW.txt`:
+
+```
+can_think = {
+    NOR = {
+        has_trait = trait_nerve_stapled
+        has_trait = trait_zombie
+        has_trait = trait_robot_suppressed
+        has_trait = trait_gk_cyborg_nerve_stapled
+    }
+}
+```
+
+Adding an id to that `NOR` is what buys all of the following, through roughly 93 vanilla call sites:
+
+| Effect | Where it is enforced |
+|---|---|
+| Generates no leaders | `00_scripted_triggers.txt:722` (`can_be_leader`) |
+| Barred from ruler jobs | `game_rules/00_rules.txt:2836` (`can_fill_ruler_job`) |
+| Barred from specialist jobs | `game_rules/00_rules.txt:2829` (`can_fill_specialist_job`) |
+| Ruler / military / specialist job eligibility | `01_scripted_triggers_jobs.txt:26`, `:63`, `:286` |
+| **Has no happiness at all** | `game_rules/00_rules.txt:1077` (`species_has_happiness`) |
+
+The happiness line is the one that surprises people. `species_has_happiness` lists `can_think = no` inside its `NOR`, next to hive-mind and machine-unit, so the species stops having happiness as a direct consequence of the `can_think` edit. There is no second overwrite and no modifier doing it, and none of it auto-localises either, which is why `TRAIT_GK_CYBORG_NERVE_STAPLED_EFFECT` is hand-written.
+
+Three deviations from a literal copy of the vanilla trait, each forced rather than chosen:
+
+- The `cost` block's `advanced_traits_have_reduced_cost` modifier is dropped. That trigger is `has_tradition = tr_purity_exemplary_genetics`, a genetics tradition that could never fire on a cyborg trait. Flat `cost = 4`.
+- `advanced_trait = yes` is dropped. Every occurrence in the vanilla cyborg file is `= no`.
+- `tags` swaps `genetic_ascension` for `cybernetic`.
+
+`opposites` carries vanilla's list plus `trait_nerve_stapled` itself (no double-stapling) and four cyborg traits — `trait_cyborg_learning_algorithms` and the three `trait_cyborg_bionic_*` — which are the cybernetic-path equivalents of the `trait_intelligent` and `trait_natural_*` entries vanilla already excludes.
+
+Note for future work: gk_raiding also partially overwrites `00_scripted_triggers.txt`, in `zz_gk_00_scripted_triggers_OW.txt`. The two files redefine disjoint triggers, so they coexist. If a second gk mod ever needs `can_think`, use the per-mod delegation pattern that file already demonstrates for `prefers_commander_governors` rather than redefining it twice.
 
 ## Trait Category Tooltips
 

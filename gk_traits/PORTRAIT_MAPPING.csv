@@ -237,7 +237,7 @@ inf1,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_01.p
 (So can play as organic not thermophile)"
 inf2,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_02.png"")",INF,REP,,THERMOPHILE,"Also moving into Rep Potrait list
 (So can play as organic not thermophile)"
-inf3,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_03.png"")",INF,REP,,THERMOPHILE,"Also moving into Rep Potrait list
+inf3,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_03.png"")",INF,AVI,,THERMOPHILE,"Also moving into Avi Potrait list
 (So can play as organic not thermophile)"
 inf4,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_04.png"")",INF,CYBER,,THERMOPHILE,
 inf5,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_05.png"")",INF,MAM,,THERMOPHILE,"Also moving into Mam Potrait list
@@ -248,7 +248,7 @@ inf7,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_07.p
 (So can play as organic not thermophile)"
 inf8,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_08.png"")",INF,MOL,,THERMOPHILE,"Also moving into Mol Potrait list
 (So can play as organic not thermophile)"
-inf9,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_09.png"")",INF,COMMON,,THERMOPHILE,
+inf9,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_09.png"")",INF,CYBER,,THERMOPHILE,
 inf10,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_10.png"")",INF,TOX,AQUATIC,THERMOPHILE,"Also moving into Tox Potrait lists
 (So can play as organic not thermophile)"
 lith_human_inf,"=IMAGE(""https://stellaris.paradoxwikis.com/Special:FilePath/Infernal_lithoid_human.png"")",INF,LITHOID,,LITHOID,
