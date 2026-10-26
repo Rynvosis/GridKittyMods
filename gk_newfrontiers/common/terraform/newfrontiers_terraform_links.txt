@@ -748,3 +748,365 @@ terraform_link = {
 	}
 }
 
+#################################
+## Special and Ascension Links ##
+#################################
+# Cloned from vanilla 4.5.2 pc_desert links with pc_desert swapped for pc_sterile, so Sterile
+# reaches the same special classes a standard world does (incl. Hyperthermia volcanisation).
+# Links into Sterile keep the sterile-dweller gate.
+
+terraform_link = {
+	from = "pc_volcanic"
+	to = "pc_sterile"
+
+	resources = {
+		category = terraforming
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 5000
+			BIOMASS_COST = 2500
+		}
+	}
+
+	duration = 1000
+	inline_script = { script = terraform/wilderness_biomass }
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		should_show_standard_terraforming = yes
+	}
+
+	condition = {
+		has_technology = "tech_volcanic_terraforming"
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+terraform_link = {
+	from = "pc_barren_cold"
+	to = "pc_sterile"
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 15000
+			BIOMASS_COST = 7500
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 7200
+
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner
+		from = { has_modifier = terraforming_candidate }
+	}
+
+	condition = {
+		has_technology = "tech_climate_restoration"
+	}
+
+	effect = {
+		from = { remove_modifier = terraforming_candidate }
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+terraform_link = {
+	from = "pc_machine"
+	to = "pc_sterile"
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 10000
+			BIOMASS_COST = 8000
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 7200
+
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner
+		has_technology = tech_climate_restoration
+	}
+
+	effect = {
+		from = {
+			reroll_deposits = yes
+			clear_blockers = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+terraform_link = {
+	from = "pc_hive"
+	to = "pc_sterile"
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 10000
+			BIOMASS_COST = 2500
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 7200
+
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner
+		has_technology = tech_climate_restoration
+	}
+
+	effect = {
+		from = {
+			reroll_deposits = yes
+			clear_blockers = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+terraform_link = {
+	from = pc_gray_goo
+	to = pc_sterile
+
+	condition = { has_technology = "tech_climate_restoration" }
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 1000
+			BIOMASS_COST = 2000
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 360
+
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner from = { has_modifier = terraforming_candidate } }
+	effect = { from = { remove_modifier = terraforming_candidate } }
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+terraform_link = {
+	from = "pc_toxic"
+	to = "pc_sterile"
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 10000
+			BIOMASS_COST = 5000
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 7200
+
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner
+		from = { has_modifier = toxic_terraforming_candidate }
+	}
+	condition = {
+		OR = {
+			has_ascension_perk = ap_detox
+			has_country_flag = knights_detox
+		}
+		has_technology = "tech_climate_restoration"
+	}
+
+	effect = {
+		from  = { detox_hangover = yes }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+terraform_link = {
+	from = pc_nanotech
+	to = pc_sterile
+
+	condition = { has_technology = "tech_climate_restoration" }
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 1000
+			BIOMASS_COST = 2000
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 360
+
+	potential = {
+		has_country_flag = gk_sterile_dweller # gk: sterile-dweller only
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		NOT = {
+			has_tradition = tr_nanotech_adopt
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+terraform_link = {
+	from = "pc_sterile"
+	to = "pc_volcanic"
+
+	resources = {
+		category = terraforming
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 5000
+			BIOMASS_COST = 2500
+		}
+	}
+
+	duration = 1000
+	inline_script = { script = terraform/wilderness_biomass }
+	potential = {
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner
+		has_country_flag = allow_terraforming_into_volcanic
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			weight = 1
+			should_terraform_trigger = {
+				CLASS_FROM = pc_sterile
+				CLASS_TO = pc_volcanic
+			}
+		}
+	}
+}
+
+terraform_link = {
+	from = "pc_sterile"
+	to = "pc_gaia"
+
+	resources = {
+		category = terraforming
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = 7500
+			BIOMASS_COST = 3500
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = 3600
+
+	potential = {
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		OR = {
+			from = { has_planet_flag = terraform_nucleus_transfixed }
+			AND = {
+				exists = owner
+				has_ascension_perk = "ap_world_shaper"
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+terraform_link = {
+	from = "pc_sterile"
+	to = "pc_nuked"
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 1000
+			exotic_gases = 100
+			volatile_motes = 100
+		}
+	}
+
+	duration = 3600
+
+	potential = {
+		NOT = { has_global_flag = has_real_terraforming_mod }
+		exists = owner
+		has_policy_flag = relentless_industrialists_study
+		has_country_flag = relentless_industrialists_study_completed
+	}
+
+	ai_weight = { #If we ever enable this: make sure the AI doesn't loop (terraform to tomb world and then back). And also check ai_budgets
+		weight = 0
+	}
+}
