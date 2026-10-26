@@ -1,4 +1,4 @@
-# Version last updated: 4.4.6
+# Version last updated: 4.5.2
 # Overwrite vanilla Scorched Earth so any empire with a Volcanic homeworld can take it,
 # not just the INF species class. The regular variant already adds pc_volcanic to the
 # homeworld picker; the hive variant did not, so those lines are copied across.

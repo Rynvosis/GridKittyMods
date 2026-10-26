@@ -1,4 +1,4 @@
-# Version last updated: 4.4.6
+# Version last updated: 4.5.2
 # Overwrite vanilla Idyllic Bloom to drop the FUN/PLANT species_class restriction.
 # is_idyllic_bloom_empire already admits non-plantoids through civic_life_seeded, so the
 # Gaiaseeders chain, attunement, and councilor all work unchanged.

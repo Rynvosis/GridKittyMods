@@ -1,3 +1,7 @@
+Merged GridKitty's Civics and Origins into this mod; that mod is retired
+Galvanic Symbiosis is open to any species with the Infernals DLC, not only Infernals, in the standard, hive and corporate variants
+Scorched Earth accepts any empire with a Volcanic homeworld rather than only Infernal species, and the hive variant can now pick a Volcanic homeworld
+Idyllic Bloom is no longer Fungoid or Plantoid only: any species can take the standard or hive variant
 Updated for Stellaris 4.5.2
 Collectivist and Individualist factions now use the 4.5 faction system, so promoting or suppressing them works the same way as for vanilla factions
 Collectivist and Individualist attraction now follows the 4.5 rules for empires without a governing ethic, and its tooltip lists where it comes from
