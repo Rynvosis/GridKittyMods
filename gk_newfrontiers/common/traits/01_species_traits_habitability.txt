@@ -1,5 +1,5 @@
 # Partial overwrite of vanilla common/traits/01_species_traits_habitability.txt.
-# Version last updated: 4.4.6
+# Version last updated: 4.5.2
 #
 # WHAT: every change is a single added line carrying a '# gk' marker. Grep that
 # tag to see all of them. No vanilla line is altered or removed.
@@ -45,6 +45,9 @@ trait_pc_desert_preference = {
 	species_potential_add = {
 		can_change_habitability_preference = yes
 	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
+	}
 	modifier = {
 		pc_desert_habitability = @primary
 		pc_arid_habitability = @secondary
@@ -69,6 +72,9 @@ trait_pc_arid_preference = {
 	sorting_priority = 30
 	species_potential_add = {
 		can_change_habitability_preference = yes
+	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
 	}
 	modifier = {
 		pc_arid_habitability = @primary
@@ -95,6 +101,9 @@ trait_pc_savannah_preference = {
 	species_potential_add = {
 		can_change_habitability_preference = yes
 	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
+	}
 	modifier = {
 		pc_savannah_habitability = @primary
 		pc_desert_habitability = @secondary
@@ -119,6 +128,9 @@ trait_pc_tropical_preference = {
 	sorting_priority = 30
 	species_potential_add = {
 		can_change_habitability_preference = yes
+	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
 	}
 	modifier = {
 		pc_tropical_habitability = @primary
@@ -145,6 +157,9 @@ trait_pc_continental_preference = {
 	species_potential_add = {
 		can_change_habitability_preference = yes
 	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
+	}
 	modifier = {
 		pc_continental_habitability = @primary
 		pc_tropical_habitability = @secondary
@@ -169,6 +184,17 @@ trait_pc_ocean_preference = {
 	species_potential_add = {
 		can_change_habitability_preference = yes
 	}
+	species_possible_merge_remove = {
+		custom_tooltip = {
+			fail_text = trait_aquatic_requires_ocean_preference
+			OR = {
+				NOT = {
+					has_trait = trait_aquatic
+				}
+				has_trait = trait_cyborg_climate_adjustment_wet
+			}
+		}
+	}
 	modifier = {
 		pc_ocean_habitability = @primary
 		pc_continental_habitability = @secondary
@@ -180,9 +206,6 @@ trait_pc_ocean_preference = {
 		pc_arctic_habitability = @tertiary
 		pc_alpine_habitability = @tertiary
 		pc_savannah_habitability = @tertiary
-	}
-	species_possible_remove = {
-		NOT = { has_trait = trait_aquatic }
 	}
 	ai_weight = {
 		weight = 0
@@ -196,6 +219,9 @@ trait_pc_arctic_preference = {
 	sorting_priority = 30
 	species_potential_add = {
 		can_change_habitability_preference = yes
+	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
 	}
 	modifier = {
 		pc_arctic_habitability = @primary
@@ -222,6 +248,9 @@ trait_pc_tundra_preference = {
 	species_potential_add = {
 		can_change_habitability_preference = yes
 	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
+	}
 	modifier = {
 		pc_tundra_habitability = @primary
 		pc_arctic_habitability = @secondary
@@ -246,6 +275,9 @@ trait_pc_alpine_preference = {
 	sorting_priority = 30
 	species_potential_add = {
 		can_change_habitability_preference = yes
+	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
 	}
 	modifier = {
 		pc_alpine_habitability = @primary
@@ -272,6 +304,9 @@ trait_pc_volcanic_preference = {
 	sorting_priority = 30
 	species_potential_add = {
 		can_change_habitability_preference = yes
+	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
 	}
 	modifier = {
 		pc_volcanic_habitability = @secondary # only 60% because origins, civics and traits add more
@@ -392,8 +427,11 @@ trait_pc_habitat_preference = {
 			has_origin = origin_void_dwellers
 		}
 	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
+	}
 	species_possible_merge_add = {
-		always = yes
+		can_take_non_ocean_planet_preference = yes
 	}
 	species_possible_remove = {
 		NOT = { has_trait = trait_void_dweller_1 }
@@ -939,8 +977,11 @@ trait_pc_ark_preference = {
 			}
 		}
 	}
+	species_possible_add = {
+		can_take_non_ocean_planet_preference = yes
+	}
 	species_possible_merge_add = {
-		always = yes
+		can_take_non_ocean_planet_preference = yes
 	}
 	initial = no
 	randomized = no
