@@ -26,7 +26,7 @@ from typing import Dict, Set
 import pdxscript as p
 
 
-DEFAULT_MOD = Path("/home/ryn/Projects/Stellaris/mod/gk_lithogenesis")
+DEFAULT_MOD = Path("/home/ryn/Projects/stellaris/gk-mods/gk_lithogenesis")
 
 
 def keys_in(path: Path) -> Set[str]:

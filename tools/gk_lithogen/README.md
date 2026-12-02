@@ -27,7 +27,7 @@ python3 tools/gk_lithogen/generate.py             # write output
 
 Defaults:
 - vanilla: `~/.steam/steam/steamapps/common/Stellaris`
-- mod:     `/home/ryn/Projects/Stellaris/mod/gk_lithogenesis`
+- mod:     `/home/ryn/Projects/stellaris/gk-mods/gk_lithogenesis`
 
 ## Output layout
 
