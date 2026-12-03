@@ -2,7 +2,7 @@
 # Purpose: widen phenotype trait gates (portrait_override) so gk cross-classified
 # portraits can take these vanilla traits. The ONLY intended deviation from vanilla
 # is each line marked '# gk_widen:'. Grep that tag to see every change.
-# Synced against vanilla v4.4.6. Re-sync: python3 tools/widen.py --regen
+# Synced against vanilla v4.6. Re-sync: python3 tools/widen.py --regen
 # Widened: trait_invasive trait_lithoid_budding trait_lithoid_gaseous_byproducts trait_lithoid_scintillating trait_lithoid_volatile_excretions trait_plantoid_bloomed trait_plantoid_budding trait_plantoid_phototrophic trait_plantoid_radiotrophic
 # === gk header ends; below is current vanilla + lines marked '# gk_widen:' ===
 #Leave at start of list
@@ -461,6 +461,7 @@ trait_talented = {
 		trade = 500
 	}
 	modifier = {
+		leader_species_weight_mult = 0.15
 		negative_leader_traits_species = -1
 		leaders_upkeep_mult = -0.1
 	}
@@ -482,6 +483,7 @@ trait_quick_learners = {
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive leader }
 	modifier = {
+		leader_species_weight_mult = 0.10
 		species_leader_exp_gain = 0.10
 	}
 	slave_cost = {
@@ -499,6 +501,7 @@ trait_slow_learners = {
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic negative leader }
 	modifier = {
+		leader_species_weight_mult = -0.10
 		species_leader_exp_gain = -0.10
 	}
 	ai_weight = {
@@ -932,7 +935,9 @@ trait_deviants = {
 	species_potential_add = {
 		can_add_negative_organic_traits = yes
 	}
-	modifier = { pop_government_ethic_attraction = -0.15 }
+	modifier = {
+		pop_government_ethic_attraction = -0.15
+	}
 
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic negative ethic_attraction individual }
@@ -957,7 +962,10 @@ trait_venerable = {
 	species_possible_merge_remove = {
 		always = yes
 	}
-	modifier = { leader_lifespan_add = 80 }
+	modifier = {
+		leader_species_weight_mult = 0.10
+		leader_lifespan_add = 80
+	}
 	opposites = { "trait_enduring" "trait_fleeting" "trait_fleeting_lithoid" "trait_syncretic_proles" }
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive leader }
@@ -978,7 +986,10 @@ trait_enduring = {
 	species_possible_merge_remove = {
 		always = yes
 	}
-	modifier = { leader_lifespan_add = 20 }
+	modifier = {
+		leader_species_weight_mult = 0.05
+		leader_lifespan_add = 20
+	}
 	opposites = { "trait_venerable" "trait_fleeting" "trait_fleeting_lithoid" "trait_syncretic_proles" }
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive leader }
@@ -993,7 +1004,10 @@ trait_fleeting = {
 	species_potential_add = {
 		can_add_negative_organic_traits = yes
 	}
-	modifier = { leader_lifespan_add = -10 }
+	modifier = {
+		leader_species_weight_mult = -0.05
+		leader_lifespan_add = -10
+	}
 	opposites = { "trait_venerable" "trait_enduring" "trait_fleeting_lithoid" "trait_syncretic_proles" }
 	allowed_archetypes = { BIOLOGICAL }
 	tags = { organic negative leader }
@@ -1011,7 +1025,10 @@ trait_fleeting_lithoid = {
 	species_potential_add = {
 		can_add_negative_organic_traits = yes
 	}
-	modifier = { leader_lifespan_add = -25 }
+	modifier = {
+		leader_species_weight_mult = -0.05
+		leader_lifespan_add = -25
+	}
 	icon = "gfx/interface/icons/traits/trait_fleeting.dds"
 
 	opposites = { "trait_venerable" "trait_enduring" "trait_fleeting" "trait_syncretic_proles" }
@@ -1133,7 +1150,16 @@ trait_cybernetic = {
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive habitability army leader cybernetic }
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					has_country_flag = driven_neural_chorus
+				}
+			}
+			unity = 0.1
+		}
 		# Energy Upkeep
 		upkeep = {
 			trigger = {
@@ -1145,9 +1171,29 @@ trait_cybernetic = {
 	}
 	custom_tooltip_with_modifiers = TRAIT_CYBORG_EFFECT
 	modifier = {
+		leader_species_weight_mult = 0.25
 		pop_environment_tolerance = 0.20
 		army_damage_mult = 0.1
 		leader_lifespan_add = 40
+	}
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_policy_flag = cyberization_standards_limited
+			}
+		}
+		pop_bonus_workforce_mult = 0.10
+		mult = value:pop_not_ethic_percentage_value|ETHIC|spiritualist|
+	}
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				NOT = { has_policy_flag = cyberization_standards_limited }
+			}
+		}
+		pop_bonus_workforce_mult = 0.10
 	}
 	triggered_species_modifier = {
 		potential = {
@@ -1161,10 +1207,10 @@ trait_cybernetic = {
 		}
 		species_empire_size_mult = -0.10
 	}
-	triggered_species_modifier = {  # Changes to these values need to be done in the loc too: cyber_subscription and cyber_subscription_megacorp
+	triggered_pop_group_modifier = {  # Changes to these values need to be done in the loc too: cyber_subscription and cyber_subscription_megacorp
 		potential = {
-			exists = from
-			from = {
+			exists = owner
+			owner = {
 				OR = {
 					has_country_flag = cyber_subscription_model
 					has_country_flag = cyber_subscription_model_megacorp
@@ -1173,20 +1219,43 @@ trait_cybernetic = {
 		}
 		pop_happiness = -0.05
 	}
-	triggered_species_modifier = {
+	triggered_pop_group_modifier = {
 		potential = {
-			exists = from
-			from = {
+			exists = owner
+			owner = {
+				has_policy_flag = cyberization_standards_limited
+				has_country_flag = cyber_subscription_model
+			}
+		}
+		trader_jobs_bonus_workforce_mult = 0.25
+		mult = value:pop_not_ethic_percentage_value|ETHIC|spiritualist|
+	}
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				NOT = { has_policy_flag = cyberization_standards_limited }
 				has_country_flag = cyber_subscription_model
 			}
 		}
 		trader_jobs_bonus_workforce_mult = 0.25
 	}
-
-	triggered_species_modifier = {
+	triggered_pop_group_modifier = {
 		potential = {
-			exists = from
-			from = {
+			exists = owner
+			owner = {
+				has_policy_flag = cyberization_standards_limited
+				has_country_flag = cyber_subscription_model_megacorp
+			}
+		}
+		trader_jobs_bonus_workforce_mult = 0.5
+		mult = value:pop_not_ethic_percentage_value|ETHIC|spiritualist|
+	}
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				NOT = { has_policy_flag = cyberization_standards_limited }
 				has_country_flag = cyber_subscription_model_megacorp
 			}
 		}
@@ -1200,32 +1269,29 @@ trait_cybernetic = {
 		}
 		pop_environment_tolerance = -0.2
 	}
-	triggered_species_modifier = {
+
+	triggered_planet_growth_habitability_modifier = {
 		potential = {
-			exists = from
-			from = {
-				OR = {
-					has_active_tradition = tr_cybernetics_finish
-					has_active_tradition = tr_cybernetics_finish_situation
-					has_active_tradition = tr_cybernetics_assimilator_finish
-				}
-				has_country_flag = cybernetics_traditions_unlocked
+			exists = fromfrom
+			fromfrom = {
+				has_country_flag = cyber_hive_standards
+				has_policy_flag = cyberization_standards_full
 			}
 		}
-		pop_bonus_workforce_mult = 0.10
+		key = cyberization_standards_full_hive_name
+		logistic_growth_mult = -0.05
 	}
 
-	resources = {
-		category = planet_pops
-		produces = {
-			trigger = {
-				exists = owner
-				owner = {
-					has_country_flag = driven_neural_chorus
-				}
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_country_flag = cyber_hive_standards
+				has_policy_flag = cyberization_standards_limited
 			}
-			unity = 0.1
 		}
+		key = cyberization_standards_limited_hive_name
+		pop_bonus_workforce_mult = -0.05
 	}
 
 	slave_cost = {
@@ -1331,6 +1397,7 @@ trait_survivor = {
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive habitability leader interesting special }
 	modifier = {
+		leader_species_weight_mult = 0.05
 		pc_nuked_habitability = 0.7
 		leader_lifespan_add = 10
 		pop_housing_usage_mult = -0.10
@@ -1357,11 +1424,11 @@ trait_enigmatic_intelligence = {
 	species_possible_merge_add = {
 		always = no
 	}
-	improves_leaders = yes
 	opposites = { "trait_nerve_stapled" "trait_erudite" "trait_slow_learners" }
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive pop_output research leader presapient interesting special }
 	modifier = {
+		leader_species_weight_mult = 0.10
 		researcher_jobs_bonus_workforce_mult = 0.10
 		species_leader_exp_gain = 0.10
 	}
@@ -1396,7 +1463,6 @@ trait_enigmatic_intelligence_poor = {
 	species_possible_merge_add = {
 		always = no
 	}
-	improves_leaders = yes
 	opposites = { "trait_intelligent"}
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic positive pop_output research presapient special }
@@ -1434,7 +1500,6 @@ trait_enigmatic_intelligence_failed = {
 	species_possible_merge_add = {
 		always = no
 	}
-	improves_leaders = yes
 	opposites = { "trait_intelligent"}
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic negative pop_output research presapient special }
@@ -1563,6 +1628,7 @@ trait_limited_regeneration = { #blue
 	tags = { organic positive army leader amenities pop_growth interesting special }
 
 	modifier = {
+		leader_species_weight_mult = 0.05
 		army_damage_mult = 0.15
 		leader_lifespan_mult = 0.10
 		pop_amenities_usage_mult = -0.05
@@ -1615,7 +1681,7 @@ trait_lithoid_scintillating = {
 	custom_tooltip = TRAIT_LITHOID_SCINTILLATING_EFFECT
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				is_slave_or_better = yes
@@ -1667,7 +1733,7 @@ trait_lithoid_gaseous_byproducts = {
 	custom_tooltip = TRAIT_LITHOID_GASEOUS_BYPRODUCTS_EFFECT
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				is_slave_or_better = yes
@@ -1719,7 +1785,7 @@ trait_lithoid_volatile_excretions = {
 	custom_tooltip = TRAIT_LITHOID_VOLATILE_EXCRETIONS_EFFECT
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				is_slave_or_better = yes
@@ -1984,7 +2050,7 @@ trait_plantoid_phototrophic = {
 	custom_tooltip = TRAIT_PLANTOID_PHOTOTROPHIC_EFFECT
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		# Energy Upkeep
 		# Suppressed when the Pop also has Radiotrophic, which supersedes Phototrophic; otherwise the Pop would pay both traits' Energy upkeep.
 		upkeep = {
@@ -2042,7 +2108,7 @@ trait_plantoid_radiotrophic = {
 	tags = { organic positive plantoid fungoid lithoid infernal upkeep species }
 	custom_tooltip = TRAIT_PLANTOID_RADIOTROPHIC_EFFECT
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		# Energy Upkeep
 		upkeep = {
 			trigger = {
@@ -2246,21 +2312,26 @@ trait_lithoid_budding = {
 	triggered_planet_pop_group_modifier_for_species = {
 		potential = {
 			has_budding_trait = yes
-			exists = planet
-			NOT = { planet = { has_deposit = d_lithoid_crater } }
+			colony? = {
+				NOT = {
+					has_deposit = d_lithoid_crater
+				}
+			}
 		}
 		divide_over_pop_groups = no
 		bonus_pop_growth = @plantoid_budding_rate
 	}
+
 	triggered_planet_pop_group_modifier_for_species = {
 		potential = {
 			has_budding_trait = yes
-			exists = planet
-			planet = { has_deposit = d_lithoid_crater }
+			colony? = {
+				has_deposit = d_lithoid_crater
+			}
 		}
+		divide_over_pop_groups = no
 		bonus_pop_growth = @lithoid_crater_budding_rate
 	}
-
 
 	slave_cost = {
 		trade = 2000
@@ -2369,8 +2440,8 @@ trait_humanoid_jinxed = {
 	allowed_archetypes = { BIOLOGICAL LITHOID }
 	tags = { organic negative leader }
 	icon = "gfx/interface/icons/traits/trait_jinxed.dds"
-	custom_tooltip = TRAIT_HUMANOID_JINXED_EFFECT
 	modifier = {
+		leader_species_weight_mult = -0.15
 		negative_leader_traits_species = 1
 	}
 	slave_cost = {

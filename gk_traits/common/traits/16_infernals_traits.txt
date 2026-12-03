@@ -2,7 +2,7 @@
 # Purpose: widen phenotype trait gates (portrait_override) so gk cross-classified
 # portraits can take these vanilla traits. The ONLY intended deviation from vanilla
 # is each line marked '# gk_widen:'. Grep that tag to see every change.
-# Synced against vanilla v4.4.6. Re-sync: python3 tools/widen.py --regen
+# Synced against vanilla v4.6. Re-sync: python3 tools/widen.py --regen
 # Widened: trait_crucible_community trait_infernal trait_pyroclastic trait_shell_slag
 # === gk header ends; below is current vanilla + lines marked '# gk_widen:' ===
 trait_infernal = {
@@ -37,7 +37,7 @@ trait_infernal = {
 	icon = "gfx/interface/icons/traits/trait_infernal.dds"
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		upkeep = {
 			trigger = {
 				is_phototrophic = no
@@ -58,10 +58,7 @@ trait_infernal = {
 		}
 		upkeep = {
 			trigger = {
-				OR = {
-					has_trait = trait_cybernetic
-					has_trait = trait_limited_cybernetic
-				}
+				has_trait = trait_cybernetic
 				is_being_purged = no
 				is_sapient = yes
 			}
@@ -169,7 +166,7 @@ trait_shell_slag = {
 		trade = 500
 	}
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				is_slave_or_better = yes
@@ -177,9 +174,7 @@ trait_shell_slag = {
 			sr_living_metal = @shell_slag_trait_resource_production
 		}
 	}
-
 }
-
 
 trait_robot_assembly_slag = {
 	host_has_dlc = "Infernals Species Pack"
@@ -198,7 +193,7 @@ trait_robot_assembly_slag = {
 		trade = 500
 	}
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				is_slave_or_better = yes

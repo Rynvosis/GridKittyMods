@@ -2,7 +2,7 @@
 # Purpose: widen phenotype trait gates (portrait_override) so gk cross-classified
 # portraits can take these vanilla traits. The ONLY intended deviation from vanilla
 # is each line marked '# gk_widen:'. Grep that tag to see every change.
-# Synced against vanilla v4.4.6. Re-sync: python3 tools/widen.py --regen
+# Synced against vanilla v4.6. Re-sync: python3 tools/widen.py --regen
 # Widened: trait_cranial_hypertrophy trait_cranial_megatrophy trait_haunting_visions trait_uncanny_intuition
 # === gk header ends; below is current vanilla + lines marked '# gk_widen:' ===
  ########################################
@@ -77,6 +77,7 @@ trait_uncanny_intuition = {
 	tags = { organic positive psionic species }
 
 	modifier = {
+		leader_species_weight_mult = 0.15
 		councilor_skill_add = 2
 	}
 
@@ -261,7 +262,7 @@ trait_marked = {
 	custom_tooltip_with_modifiers = "trait_marked_unity_bonus"
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			trigger = {
 				exists = owner

@@ -2,8 +2,8 @@
 # Setting fallback will allow the game to try and use another culture if the asset is missing
 
 G-Culture-Paragans = {
-	randomized = { has_humanoids = yes }
-	selectable = { has_humanoids = yes }
+	randomized = { host_has_dlc = "Humanoids Species Pack" }
+	selectable = { host_has_dlc = "Humanoids Species Pack" }
 
 	ship_kinds = {
 		default_ship

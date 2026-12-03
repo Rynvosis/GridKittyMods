@@ -20,7 +20,7 @@ trait_gk_durasteel_plating = {
 		army_disengage_chance_mult  = -0.50
 	}
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		upkeep = {
 			alloys = 0.10
 		}
@@ -243,7 +243,7 @@ trait_gk_etched_frames = {
 	tags = { organic positive unity lithoid necroid cybernetic species }
 	custom_tooltip = trait_gk_etched_frames_effect
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			unity = 0.05
 			mult  = owner.value:gk_etched_frames_scaling
