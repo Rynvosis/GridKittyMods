@@ -129,6 +129,8 @@ room_selector = {
 		"G-Room 47B_room" = {}
 		"G-Room 48A_room" = {}
 		"G-Room 48B_room" = {}
+		"G-Room 49A_room" = {}
+		"G-Room 49B_room" = {}
 
 }
 	#leader scope
@@ -256,4 +258,6 @@ room_selector = {
 		"G-Room 47B_room" = exists = owner owner = {}
 		"G-Room 48A_room" = exists = owner owner = {}
 		"G-Room 48B_room" = exists = owner owner = {}
+		"G-Room 49A_room" = exists = owner owner = {}
+		"G-Room 49B_room" = exists = owner owner = {}
 }

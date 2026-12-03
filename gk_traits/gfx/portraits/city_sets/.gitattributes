@@ -1,0 +1,2 @@
+# City-set and room textures from Gauntlet's Portraits Unleashed: 246 files, ~260 MB. Kept in LFS like paragans/.
+*.dds filter=lfs diff=lfs merge=lfs -text

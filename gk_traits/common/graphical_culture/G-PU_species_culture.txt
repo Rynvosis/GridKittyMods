@@ -1,0 +1,479 @@
+# Graphical culture is connected to the looks used for ships AND cities
+# Setting fallback will allow the game to try and use another culture if the asset is missing
+
+G-Culture-Paragans = {
+	randomized = { has_humanoids = yes }
+	selectable = { has_humanoids = yes }
+
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+
+# the scope contains the species this is for
+# from contains the country this is for. the country's gfx culture is set to this gfx culture for easy access
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	fallback = humanoid_01
+	ship_lighting = {
+		cam_light_1_dir = { 0.6 -0.2 0.1 }
+		cam_light_2_dir = { -0.4 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 -0.1 }
+
+		#cam_light_1_dir = { 1.0 0.0 0.5 }
+		#cam_light_2_dir = { -0.5 -0.2 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 5.0
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 0.0
+	}
+}
+
+G-Culture-Argonite = {
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	fallback = arthropoid_01
+	ship_color = yes
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_lighting = {
+		cam_light_1_dir = { 0.6 -0.2 0.1 }
+		cam_light_2_dir = { -0.4 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 -0.1 }
+
+
+		intensity_near = 1.0
+		intensity_far = 2.0
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 100.1
+
+	}
+}
+
+G-Culture-Solarite = {
+	randomized = { has_aquatics = yes }
+	selectable = { has_aquatics = yes }
+
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	fallback = aquatic_01
+	ship_lighting = {
+		cam_light_1_dir = { 1.4 0.0 0.0 }
+		cam_light_2_dir = { -0.5 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		#cam_light_1_dir = { 1.0 0.0 0.5 }
+		#cam_light_2_dir = { -0.5 -0.2 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 5.0
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 0.0
+	}
+}
+
+G-Culture-Fungaran = {
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	fallback = fungoid_01
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	ship_lighting = {
+		cam_light_1_dir = { 0.4 0.0 0.0 }
+		cam_light_2_dir = { -0.5 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		#cam_light_1_dir = { 1.0 0.0 0.5 }
+		#cam_light_2_dir = { -0.5 -0.2 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 20.0
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 50.0
+	}
+}
+
+G-Culture-Modernals = {
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	fallback = mammalian_01
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	ship_lighting = {
+		cam_light_1_dir = { 1.0 0.0 0.5 }
+		cam_light_2_dir = { -0.5 0.2 0.0 }
+		cam_light_3_dir = { 0.5 -1.0 0.0 }
+
+		intensity_near = 0.1
+		intensity_far = 1.0
+		near_value = 700
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 20.0
+	}
+}
+
+G-Culture-Shrouders = {
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	fallback = molluscoid_01
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	ship_lighting = {
+
+		cam_light_1_dir = { 0.4 0.0 0.0 }
+		cam_light_2_dir = { -0.5 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 1.0
+		near_value = 700
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+
+		ambient_near = 0.0
+		ambient_far = 30.0
+
+
+	}
+}
+
+G-Culture-Scaleskins = {
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	fallback = avian_01
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	ship_lighting = {
+		cam_light_1_dir = { 0.4 -0.3 0.0 }
+		cam_light_2_dir = { -0.6 -0.3 0.0 }
+		cam_light_3_dir = { 0.0 0.0 1.0 }
+
+		#cam_light_1_dir = { 0.5 -0.2 0.1 }
+		#cam_light_2_dir = { -0.4 0.0 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		#cam_light_1_dir = { 1.0 0.0 0.5 }
+		#cam_light_2_dir = { -0.5 -0.2 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 1.0
+		near_value = 700
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		ambient_near = 0.5
+		ambient_far = 20.0
+	}
+}
+
+G-Culture-Industrites = {
+	randomized = { has_toxoids = yes }
+	selectable = { has_toxoids = yes }
+
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	fallback = toxoid_01
+	ship_lighting = {
+		cam_light_1_dir = { 1.2 0.0 0.0 }
+		cam_light_2_dir = { -0.4 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -0.1 0.8 }
+
+		intensity_near = 0.7
+		intensity_far = 0.5
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		ambient_near = 0.1
+		ambient_far = 0.0
+	}
+}
+
+G-Culture-Mechaniacles = {
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	fallback = reptilian_01
+	ship_color = yes
+	ship_lighting = {
+		cam_light_1_dir = { 1.0 0.0 0.5 }
+		cam_light_2_dir = { -0.5 0.2 0.0 }
+		cam_light_3_dir = { 0.5 -1.0 0.0 }
+
+		intensity_near = 1.0	# Amount of light when near
+		intensity_far = 1.0		# Amount when far away
+		near_value = 700		# Near threshold
+		far_value = 4000		# Far threshold
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 20.0
+	}
+}
+
+G-Culture-Photovalic = {
+	randomized = { has_plantoids = yes }
+	selectable = { has_plantoids = yes }
+
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	fallback = plantoid_01
+	ship_lighting = {
+		cam_light_1_dir = { 0.6 -0.2 0.1 }
+		cam_light_2_dir = { -0.4 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 -0.1 }
+
+		#cam_light_1_dir = { 1.0 0.0 0.5 }
+		#cam_light_2_dir = { -0.5 -0.2 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 5.0
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 0.0
+	}
+}
+
+G-Culture-Geomantic = {
+	randomized = { has_lithoids = yes }
+	selectable = { has_lithoids = yes }
+
+	ship_kinds = {
+		default_ship
+		space_amoeba
+		tiyanki
+		voidworm
+		cutholoid
+		crystalline_entity
+	}
+	ship_selection_weight = {
+		base = 0
+		modifier = {
+			set = 10
+			graphical_culture = from
+		}
+	}
+
+	ship_color = yes
+	fallback = lithoid_01
+	ship_lighting = {
+		cam_light_1_dir = { 1.4 0.0 0.0 }
+		cam_light_2_dir = { -0.5 0.0 0.0 }
+		cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		#cam_light_1_dir = { 1.0 0.0 0.5 }
+		#cam_light_2_dir = { -0.5 -0.2 0.0 }
+		#cam_light_3_dir = { 0.4 -1.0 0.0 }
+
+		intensity_near = 1.0
+		intensity_far = 5.0
+		near_value = 100
+		far_value = 4000
+		rim_start_near = 0.5
+		rim_stop_near = 0.99
+		rim_start_far = 0.3
+		rim_stop_far = 0.99
+		#rim_start_far = 1.5
+		#rim_stop_far = 2.0
+		ambient_near = 0.1
+		ambient_far = 0.0
+	}
+}
