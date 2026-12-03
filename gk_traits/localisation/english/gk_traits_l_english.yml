@@ -7,7 +7,7 @@
  # --- triggered-modifier tooltips (these do not auto-localise) ---
  trait_gk_zealous_effect:0 "Per §YRival§!:\n    - Governing Ethics Attraction: §G+10%§!\n    - Specialist Workforce: §G+2%§!\n    - Worker Workforce: §G+4%§!"
  trait_gk_mycorrhizal_effect:0 "Diet Upkeep per Natural Blocker on the planet: §G-5%§!"
- trait_gk_ferroelectric_effect:0 "While not in an ['concept_energy'] deficit:\n    - Soldier Workforce: §G+25%§!\n    - Worker Workforce: §G+10%§!\nWhile in an ['concept_energy'] deficit:\n    - Soldier Workforce: §R-20%§!\n    - Worker Workforce: §R-10%§!"
+ trait_gk_ferroelectric_effect:0 "While their planet's ['concept_energy'] income is not negative:\n    - Soldier Workforce: §G+25%§!\n    - Worker Workforce: §G+10%§!\nWhile their planet's ['concept_energy'] income is negative:\n    - Soldier Workforce: §R-20%§!\n    - Worker Workforce: §R-10%§!"
  trait_gk_aeroplankton_effect:0 "Pop Growth Speed increases on smaller planets, up to §G+16%§! on the smallest worlds."
  trait_gk_weak_immune_systems_effect:0 "Pop Growth Speed on non-ideal worlds: §R-25%§!"
  trait_gk_sleepless_effect:0 "Pop Upkeep: §R+20%§!\n    - Unemployed and ['concept_denizen'] Pop Upkeep: §R+200%§!"

@@ -118,16 +118,16 @@ trait_gk_ferroelectric = {
 	custom_tooltip = trait_gk_ferroelectric_effect
 	triggered_pop_group_modifier = {
 		potential = {
-			exists = owner
-			NOT = { owner = { has_deficit = energy } }
+			exists = planet
+			NOT = { planet = { planet_resource_compare = { resource = energy value < 0 } } }
 		}
 		soldier_jobs_bonus_workforce_mult                = 0.25
 		worker_and_simple_drone_cat_bonus_workforce_mult = 0.10
 	}
 	triggered_pop_group_modifier = {
 		potential = {
-			exists = owner
-			owner = { has_deficit = energy }
+			exists = planet
+			planet = { planet_resource_compare = { resource = energy value < 0 } }
 		}
 		soldier_jobs_bonus_workforce_mult                = -0.2
 		worker_and_simple_drone_cat_bonus_workforce_mult = -0.10
