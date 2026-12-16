@@ -5,7 +5,11 @@ gk_ec_individualist = {
 	guiding_ethic = ethic_individualist
 	unique = yes
 	support_multiplier = 1
-	visual_ethic = "gk_ec_individualist_visual_ethic"
+	swappable_data = {
+		default = {
+			visual_ethic = gk_ec_individualist_visual_ethic
+		}
+	}
 
 	resources = {
 		category = pop_factions

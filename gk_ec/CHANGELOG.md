@@ -1,3 +1,4 @@
+Penal Colonies and Resort Worlds, and their corporate variants, can no longer be taken by nomadic empires, which cannot hold the technology they start with
 Updated for Stellaris 4.6.1
 Vanilla's Absolute ethics are available again, and ethic attraction follows the 4.6 additive rules for every ethic, including Collectivist and Individualist
 Collectivist and Individualist factions now use the 4.6 faction scripts, restoring their output, embrace, suppress and extort actions

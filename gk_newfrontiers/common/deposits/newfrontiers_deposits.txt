@@ -1590,6 +1590,7 @@ d_crystalline_array = {
 # rare output gated behind the extraction tech, district capacity unconditional,
 # weight 0 so it never rolls wild and is only granted by set_dust_subclass.
 d_volatile_flats = {
+	icon = d_dust_desert
 	is_for_colonizable = yes
 	category = deposit_cat_rare_resource
 
@@ -1614,6 +1615,7 @@ d_volatile_flats = {
 
 # Guaranteed unique deposit for Noxious World, exotic gases on farmers.
 d_gas_marsh = {
+	icon = d_fuming_bog
 	is_for_colonizable = yes
 	category = deposit_cat_rare_resource
 
@@ -1639,6 +1641,7 @@ d_gas_marsh = {
 # Guaranteed unique deposit for Bioluminescent World. Research-flavoured to match
 # the subclass identity; no extraction tech since research is not a rare resource.
 d_luminous_reef = {
+	icon = d_teeming_reef
 	is_for_colonizable = yes
 	category = deposit_cat_rare_resource
 

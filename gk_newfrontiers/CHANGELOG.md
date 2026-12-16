@@ -1,3 +1,5 @@
+Fixed a script error at game start for every country without a capital, and gave five deposits that had no picture an existing vanilla one.
+
 Resynced to Stellaris 4.6.1. Farming districts regain the second food slot vanilla added for Megacity Architects, and the arkship preference trait regains the pop upkeep modifier from the Environmentalism tenet.
 
 Sterile worlds now terraform to and from the same special classes a standard world does. Galactic Hyperthermia empires can turn a Sterile world Volcanic, World Shapers can make it a Gaia world, and Relentless Industrialists can make it a Tomb world. Sterile-dweller empires can turn Volcanic, cold Barren, Toxic, Gray Goo, Nanotech, Hive and Machine worlds into Sterile ones. Each new link is a copy of the vanilla 4.5.2 link for Desert with Sterile swapped in, and links into Sterile keep the sterile-dweller gate.

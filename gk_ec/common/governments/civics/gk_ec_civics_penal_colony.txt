@@ -4,6 +4,7 @@ civic_gk_ec_penal_colony = {
 		authority = { NOT = { value = auth_corporate } }
 	}
 	possible = {
+		is_nomadic = no
 		civics = { NOT = { value = civic_gk_ec_penal_colony_megacorp } }
 	}
 	modification = {
@@ -28,6 +29,7 @@ civic_gk_ec_penal_colony_megacorp = {
 		authority = { value = auth_corporate }
 	}
 	possible = {
+		is_nomadic = no
 		civics = {
 			NOT = {
 				value = civic_gk_ec_penal_colony

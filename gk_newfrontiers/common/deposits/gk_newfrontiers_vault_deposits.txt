@@ -94,7 +94,7 @@ d_sterile_warm_flats = {
 }
 
 d_sterile_heat_seams = {
-	icon = d_geothermal_hotspot
+	icon = d_geothermal_vent
 	is_for_colonizable = yes
 	use_for_min_max_adjustments = yes
 	category = deposit_cat_energy
@@ -306,7 +306,7 @@ d_sterile_collapsed_aquifer = {
 }
 
 d_sterile_fractured_shelf = {
-	icon = d_volcanic_stable_plateaus
+	icon = d_volcanic_basalt_plains
 	is_for_colonizable = yes
 	use_for_min_max_adjustments = yes
 	category = deposit_cat_misc

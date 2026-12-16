@@ -228,6 +228,7 @@
   building_military_academy_stratocrat_tt: "£job_politician£ §Y$job_politician$§! Jobs are converted to £job_soldier£ ['concept_gk_stratocrat'] Jobs"
 
   concept_gk_stratocrat: "$job_stratocrat_plural$"
+  concept_gk_stratocrats: "$job_stratocrat_plural$"
   concept_gk_stratocrat_desc: "§H$job_stratocrat_plural$§! are £job_politician£ §Y$job_politician$§! Jobs staffed by military officers.\n\n- Upkeep £alloys£ §Y1.5 Alloys§! instead of £consumer_goods£ §Y3 Consumer Goods§!\n- Produce £unity£ §Y1§! less ['concept_unity']\n- Count as £job_soldier£ §Y$job_soldier_plural$§! and gain all §Y$job_soldier$§! modifiers\n- Provide §G+2§! ['naval_capacity'] each"
 
   councilor_gk_ec_stratocracy: "Supreme Commandant"

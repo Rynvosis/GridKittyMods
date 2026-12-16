@@ -5,7 +5,11 @@ gk_ec_collectivist = {
 	guiding_ethic = ethic_collectivist
 	unique = yes
 	support_multiplier = 1
-	visual_ethic = "gk_ec_collectivist_visual_ethic"
+	swappable_data = {
+		default = {
+			visual_ethic = gk_ec_collectivist_visual_ethic
+		}
+	}
 
 	resources = {
 		category = pop_factions

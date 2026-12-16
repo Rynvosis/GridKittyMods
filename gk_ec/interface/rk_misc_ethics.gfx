@@ -20,15 +20,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/ethics/ethic_fanatic_collectivist.dds"
 	}
 
-	# Absolute stubs reuse the fanatic icons
+	# Absolute icons are placeholder copies of the fanatic ones
 	spriteType = {
 		name = "GFX_ethics_absolute_individualist"
-		texturefile = "gfx/interface/icons/ethics/ethic_fanatic_individualist.dds"
+		texturefile = "gfx/interface/icons/ethics/ethic_absolute_individualist.dds"
 	}
 
 	spriteType = {
 		name = "GFX_ethics_absolute_collectivist"
-		texturefile = "gfx/interface/icons/ethics/ethic_fanatic_collectivist.dds"
+		texturefile = "gfx/interface/icons/ethics/ethic_absolute_collectivist.dds"
 	}
 
 	# Text icons (reuse ethic icons)

@@ -1,5 +1,5 @@
 gk_asc_patience = {
-	icon = "gfx/interface/icons/modifiers/mod_country_unity_produces_mult.dds"
+	icon = "gfx/interface/icons/modifiers/mod_unity_produces_mult.dds"
 	pop_bonus_workforce_mult = 0.10
 	founder_species_growth_mult = 0.20
 }

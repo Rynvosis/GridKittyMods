@@ -26,7 +26,7 @@ event = {
 							has_trait = trait_sterile_planet_preference
 						}
 					}
-					capital_scope = { is_planet_class = pc_sterile }
+					capital_scope? = { is_planet_class = pc_sterile }
 				}
 			}
 			set_country_flag = gk_sterile_dweller

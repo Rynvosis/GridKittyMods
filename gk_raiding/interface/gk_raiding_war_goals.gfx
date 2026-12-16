@@ -9,4 +9,9 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/diplomacy/diplomacy_war.dds"
 		noOfFrames = 2
 	}
+	spriteType = {
+		name = "GFX_wg_gk_steal_relic"
+		texturefile = "gfx/interface/icons/diplomacy/diplomacy_war.dds"
+		noOfFrames = 2
+	}
 }
