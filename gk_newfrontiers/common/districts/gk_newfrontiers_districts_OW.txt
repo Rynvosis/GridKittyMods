@@ -19,6 +19,7 @@ district_farming = {
 
 	zone_slots = {
 		slot_food
+		slot_food_urban
 	}
 
 	show_on_uncolonized = {

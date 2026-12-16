@@ -115,6 +115,10 @@ situation_breach_shroud = {
 				add = 2
 				owner = { has_ethic = ethic_fanatic_spiritualist }
 			}
+			modifier = {
+				add = 3
+				owner = { has_ethic = ethic_absolute_spiritualist }
+			}
 		}
 	}
 	approach = {
@@ -201,6 +205,10 @@ situation_breach_shroud = {
 			modifier = {
 				add = 2
 				owner = { has_ethic = ethic_fanatic_materialist }
+			}
+			modifier = {
+				add = 3
+				owner = { has_ethic = ethic_absolute_materialist }
 			}
 		}
 	}
