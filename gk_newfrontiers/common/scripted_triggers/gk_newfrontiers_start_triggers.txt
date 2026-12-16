@@ -1,0 +1,19 @@
+# Planet or colony scope. Classes the starting subclass menu (newfrontiers.105) has
+# options for. Keep in step with that event.
+gk_has_starting_subclass_options = {
+	OR = {
+		is_planet_class = pc_alpine
+		is_planet_class = pc_arctic
+		is_planet_class = pc_arid
+		is_planet_class = pc_continental
+		is_planet_class = pc_desert
+		is_planet_class = pc_nuked
+		is_planet_class = pc_ocean
+		is_planet_class = pc_relic
+		is_planet_class = pc_savannah
+		is_planet_class = pc_sterile
+		is_planet_class = pc_tropical
+		is_planet_class = pc_tundra
+		is_planet_class = pc_volcanic
+	}
+}

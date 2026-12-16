@@ -1,3 +1,5 @@
+The starting subclass menu now opens once for every starting colony that has subclasses, with the planet's name in the title, so a start with two colonies such as Lunar Colony gets two menus. AI empires roll a subclass for their extra colonies the same way. An extra starting colony on a Sterile world now comes with one Vault Complex and at least 4 vault capacity.
+
 Fixed a script error at game start for every country without a capital, and gave five deposits that had no picture an existing vanilla one.
 
 Resynced to Stellaris 4.6.1. Farming districts regain the second food slot vanilla added for Megacity Architects, and the arkship preference trait regains the pop upkeep modifier from the Environmentalism tenet.

@@ -1,0 +1,15 @@
+# Colony scope. Sterile worlds have no farming districts, so an extra starting
+# colony gets vault capacity and one Vault Complex, left unspecialised for the
+# player to choose. The capital gets its vaults from game_start/gk_sterile_world_setup.
+gk_sterile_starting_colony_setup = {
+	while = {
+		count = 2
+		random_list = {
+			1 = { add_deposit = d_sterile_salt_domes }
+			1 = { add_deposit = d_sterile_basalt_galleries }
+			1 = { add_deposit = d_sterile_stable_strata }
+			1 = { add_deposit = d_sterile_collapsed_aquifer }
+		}
+	}
+	add_district_and_planet_size_if_needed_effect = { district = district_vault }
+}

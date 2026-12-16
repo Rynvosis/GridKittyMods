@@ -41,12 +41,6 @@ event = {
 	is_triggered_only = yes
 	
 	immediate = {
-		# Start Subclass Menu
-		every_country = {
-			limit = { is_ai = no }
-			country_event = { id = newfrontiers.105 }
-		}
-		
 		every_country = {
 			limit = { 
 				is_ai = yes
@@ -65,6 +59,49 @@ event = {
 			set_planet_entity = {
 				picture = pc_living_sea
 				entity = ocean_planet_sea_of_conciousness_entity
+			}
+		}
+	}
+}
+
+### Starting colonies: subclass menu for players, random subclass for AI colonies
+### beyond the capital (newfrontiers.100 covers AI capitals).
+# Fired from on_game_start_country, after the events that create extra starting
+# colonies such as the Lunar Colony moon in GK Empires Expanded.
+country_event = {
+	id = newfrontiers.112
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { is_country_type = default }
+
+	immediate = {
+		every_owned_colony = {
+			limit = {
+				is_capital = no
+				is_planet_class = pc_sterile
+			}
+			gk_sterile_starting_colony_setup = yes
+		}
+
+		if = {
+			limit = { is_ai = no }
+			capital_scope? = { carrier_event = { id = newfrontiers.105 } }
+			every_owned_colony = {
+				limit = {
+					is_capital = no
+					gk_has_starting_subclass_options = yes
+				}
+				carrier_event = { id = newfrontiers.105 }
+			}
+		}
+		else = {
+			every_owned_colony = {
+				limit = {
+					is_capital = no
+					gk_has_starting_subclass_options = yes
+				}
+				carrier_event = { id = newfrontiers.109 }
 			}
 		}
 	}
@@ -136,6 +173,7 @@ event = {
 					has_planet_flag = ignore_startup_effect
 					has_carrier_flag = ignore_startup_effect
 					has_planet_flag = rwf_carachel        # Relic World Flavour
+					has_planet_flag = gk_ec_lunar_colony_moon # GK Empires Expanded, gets the start menu instead
 					has_carrier_flag = ratling_planet     # Ketling home system (Ruinous Core, Lost Encampment)
 				}
 			}
@@ -785,8 +823,8 @@ event = {
 	}
 }
 
-#Subclass Menu
-country_event = {
+# Subclass menu for one starting colony. ROOT = the colony.
+carrier_event = {
 	id = newfrontiers.105
 	title = "newfrontiers.105.name"
 	desc = "newfrontiers.105.desc"
@@ -801,7 +839,7 @@ country_event = {
 		name = "newfrontiers.105.default"
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.246 } }
+			carrier_event = { id = newfrontiers.246 }
 		}
 	}
 
@@ -809,514 +847,514 @@ country_event = {
 	option = {
 		name = "newfrontiers.105.dune"
 		trigger = {
-			capital_scope = { is_planet_class = pc_desert }
+			is_planet_class = pc_desert
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.110 } }
+			carrier_event = { id = newfrontiers.110 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.oasis"
 		trigger = {
-			capital_scope = { is_planet_class = pc_desert }
+			is_planet_class = pc_desert
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.200 } }
+			carrier_event = { id = newfrontiers.200 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.salt"
 		trigger = {
-			capital_scope = { is_planet_class = pc_desert }
+			is_planet_class = pc_desert
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.201 } }
+			carrier_event = { id = newfrontiers.201 }
 		}
 	}
 	#Arid
 	option = {
 		name = "newfrontiers.105.karst"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arid }
+			is_planet_class = pc_arid
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.203 } }
+			carrier_event = { id = newfrontiers.203 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.aeolian"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arid }
+			is_planet_class = pc_arid
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.204 } }
+			carrier_event = { id = newfrontiers.204 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.adiabatic"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arid }
+			is_planet_class = pc_arid
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.202 } }
+			carrier_event = { id = newfrontiers.202 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.mesa"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arid }
+			is_planet_class = pc_arid
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.205 } }
+			carrier_event = { id = newfrontiers.205 }
 		}
 	}
 	#Savannah
 	option = {
 		name = "newfrontiers.105.steppe"
 		trigger = {
-			capital_scope = { is_planet_class = pc_savannah }
+			is_planet_class = pc_savannah
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.206 } }
+			carrier_event = { id = newfrontiers.206 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.mesocyclonic"
 		trigger = {
-			capital_scope = { is_planet_class = pc_savannah }
+			is_planet_class = pc_savannah
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.207 } }
+			carrier_event = { id = newfrontiers.207 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.effusive"
 		trigger = {
-			capital_scope = { is_planet_class = pc_savannah }
+			is_planet_class = pc_savannah
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.208 } }
+			carrier_event = { id = newfrontiers.208 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.veld"
 		trigger = {
-			capital_scope = { is_planet_class = pc_savannah }
+			is_planet_class = pc_savannah
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.209 } }
+			carrier_event = { id = newfrontiers.209 }
 		}
 	}
 	#Tropical
 	option = {
 		name = "newfrontiers.105.swamp"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tropical }
+			is_planet_class = pc_tropical
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.210 } }
+			carrier_event = { id = newfrontiers.210 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.forest"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tropical }
+			is_planet_class = pc_tropical
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.211 } }
+			carrier_event = { id = newfrontiers.211 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.monsoon"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tropical }
+			is_planet_class = pc_tropical
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.212 } }
+			carrier_event = { id = newfrontiers.212 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.megaflora"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tropical }
+			is_planet_class = pc_tropical
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.213 } }
+			carrier_event = { id = newfrontiers.213 }
 		}
 	}
 	#Continental
 	option = {
 		name = "newfrontiers.105.hollow"
 		trigger = {
-			capital_scope = { is_planet_class = pc_continental }
+			is_planet_class = pc_continental
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.248 } }
+			carrier_event = { id = newfrontiers.248 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.boreal"
 		trigger = {
-			capital_scope = { is_planet_class = pc_continental }
+			is_planet_class = pc_continental
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.214 } }
+			carrier_event = { id = newfrontiers.214 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.supercontinental"
 		trigger = {
-			capital_scope = { is_planet_class = pc_continental }
+			is_planet_class = pc_continental
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.215 } }
+			carrier_event = { id = newfrontiers.215 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.mediterranean"
 		trigger = {
-			capital_scope = { is_planet_class = pc_continental }
+			is_planet_class = pc_continental
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.216 } }
+			carrier_event = { id = newfrontiers.216 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.primal"
 		trigger = {
-			capital_scope = { is_planet_class = pc_volcanic }
+			is_planet_class = pc_volcanic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.217 } }
+			carrier_event = { id = newfrontiers.217 }
 		}
 	}
 	#Ocean
 	option = {
 		name = "newfrontiers.105.panthalassic"
 		trigger = {
-			capital_scope = { is_planet_class = pc_ocean }
+			is_planet_class = pc_ocean
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.218 } }
+			carrier_event = { id = newfrontiers.218 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.atoll"
 		trigger = {
-			capital_scope = { is_planet_class = pc_ocean }
+			is_planet_class = pc_ocean
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.219 } }
+			carrier_event = { id = newfrontiers.219 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.storm"
 		trigger = {
-			capital_scope = { is_planet_class = pc_ocean }
+			is_planet_class = pc_ocean
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.220 } }
+			carrier_event = { id = newfrontiers.220 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.reef"
 		trigger = {
-			capital_scope = { is_planet_class = pc_ocean }
+			is_planet_class = pc_ocean
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.221 } }
+			carrier_event = { id = newfrontiers.221 }
 		}
 	}
 	#Tundra
 	option = {
 		name = "newfrontiers.105.taiga"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tundra }
+			is_planet_class = pc_tundra
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.222 } }
+			carrier_event = { id = newfrontiers.222 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.moraine"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tundra }
+			is_planet_class = pc_tundra
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.223 } }
+			carrier_event = { id = newfrontiers.223 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.bog"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tundra }
+			is_planet_class = pc_tundra
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.224 } }
+			carrier_event = { id = newfrontiers.224 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.mushroom"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tundra }
+			is_planet_class = pc_tundra
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.225 } }
+			carrier_event = { id = newfrontiers.225 }
 		}
 	}
 	#Arctic
 	option = {
 		name = "newfrontiers.105.glacial"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arctic }
+			is_planet_class = pc_arctic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.226 } }
+			carrier_event = { id = newfrontiers.226 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.iceberg"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arctic }
+			is_planet_class = pc_arctic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.227 } }
+			carrier_event = { id = newfrontiers.227 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.geothermal"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arctic }
+			is_planet_class = pc_arctic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.228 } }
+			carrier_event = { id = newfrontiers.228 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.frigid"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arctic }
+			is_planet_class = pc_arctic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.229 } }
+			carrier_event = { id = newfrontiers.229 }
 		}
 	}
 	#Alpine
 	option = {
 		name = "newfrontiers.105.mineral"
 		trigger = {
-			capital_scope = { is_planet_class = pc_sterile }
+			is_planet_class = pc_sterile
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.230 } }
+			carrier_event = { id = newfrontiers.230 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.snow"
 		trigger = {
-			capital_scope = { is_planet_class = pc_alpine }
+			is_planet_class = pc_alpine
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.231 } }
+			carrier_event = { id = newfrontiers.231 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.plateau"
 		trigger = {
-			capital_scope = { is_planet_class = pc_alpine }
+			is_planet_class = pc_alpine
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.232 } }
+			carrier_event = { id = newfrontiers.232 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.highland"
 		trigger = {
-			capital_scope = { is_planet_class = pc_alpine }
+			is_planet_class = pc_alpine
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.233 } }
+			carrier_event = { id = newfrontiers.233 }
 		}
 	}
 	#Tidal family
 	option = {
 		name = "newfrontiers.105.flaming"
 		trigger = {
-			capital_scope = { is_planet_class = pc_desert }
+			is_planet_class = pc_desert
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.234 } }
+			carrier_event = { id = newfrontiers.234 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.meridiem"
 		trigger = {
-			capital_scope = { is_planet_class = pc_tropical }
+			is_planet_class = pc_tropical
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.235 } }
+			carrier_event = { id = newfrontiers.235 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.eyeball"
 		trigger = {
-			capital_scope = { is_planet_class = pc_arctic }
+			is_planet_class = pc_arctic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.236 } }
+			carrier_event = { id = newfrontiers.236 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.twilight"
 		trigger = {
-			capital_scope = { is_planet_class = pc_continental }
+			is_planet_class = pc_continental
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.249 } }
+			carrier_event = { id = newfrontiers.249 }
 		}
 	}
 	#Sterille
 	option = {
 		name = "newfrontiers.105.caustic"
 		trigger = {
-			capital_scope = { is_planet_class = pc_sterile }
+			is_planet_class = pc_sterile
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.247 } }
+			carrier_event = { id = newfrontiers.247 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.ash"
 		trigger = {
-			capital_scope = { is_planet_class = pc_sterile }
+			is_planet_class = pc_sterile
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.237 } }
+			carrier_event = { id = newfrontiers.237 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.archean"
 		trigger = {
-			capital_scope = { is_planet_class = pc_sterile }
+			is_planet_class = pc_sterile
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.240 } }
+			carrier_event = { id = newfrontiers.240 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.young"
 		trigger = {
-			capital_scope = { is_planet_class = pc_volcanic }
+			is_planet_class = pc_volcanic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.241 } }
+			carrier_event = { id = newfrontiers.241 }
 		}
 	}
 	#Hollow
 	option = {
 		name = "newfrontiers.105.magma"
 		trigger = {
-			capital_scope = { is_planet_class = pc_volcanic }
+			is_planet_class = pc_volcanic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.238 } }
+			carrier_event = { id = newfrontiers.238 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.subglacial"
 		trigger = {
-			capital_scope = { is_planet_class = pc_alpine }
+			is_planet_class = pc_alpine
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.239 } }
+			carrier_event = { id = newfrontiers.239 }
 		}
 	}
 	#Gaia
 	#option = {
 	#	name = "newfrontiers.105.garden"
 	#	trigger = {
-	#		capital_scope = { is_planet_class = pc_gaia }
+	#		is_planet_class = pc_gaia
 	#	}
 	#	custom_tooltip = newfrontiers.105.more_details.tooltip
 	#	hidden_effect = {
-	#		capital_scope = { carrier_event = { id newfrontiers.242 }
+	#		carrier_event = { id newfrontiers.242 }
 	#	}
 	#}
 	#Nuked
 	option = {
 		name = "newfrontiers.105.wasteland"
 		trigger = {
-			capital_scope = { is_planet_class = pc_nuked }
+			is_planet_class = pc_nuked
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.243 } }
+			carrier_event = { id = newfrontiers.243 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.fallout"
 		trigger = {
-			capital_scope = { is_planet_class = pc_nuked }
+			is_planet_class = pc_nuked
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.244 } }
+			carrier_event = { id = newfrontiers.244 }
 		}
 	}
 	option = {
 		name = "newfrontiers.105.rust"
 		trigger = {
-			capital_scope = { is_planet_class = pc_relic }
+			is_planet_class = pc_relic
 		}
 		custom_tooltip = newfrontiers.105.more_details.tooltip
 		hidden_effect = {
-			capital_scope = { carrier_event = { id = newfrontiers.245 } }
+			carrier_event = { id = newfrontiers.245 }
 		}
 	}
 }
@@ -1554,7 +1592,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 
@@ -1582,7 +1620,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1611,7 +1649,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1640,7 +1678,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1669,7 +1707,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1698,7 +1736,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1729,7 +1767,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1758,7 +1796,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1787,7 +1825,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1816,7 +1854,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1845,7 +1883,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1874,7 +1912,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1903,7 +1941,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1932,7 +1970,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1961,7 +1999,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -1990,7 +2028,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2019,7 +2057,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2048,7 +2086,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2077,7 +2115,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2106,7 +2144,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2135,7 +2173,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2164,7 +2202,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2193,7 +2231,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2222,7 +2260,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2251,7 +2289,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2280,7 +2318,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2309,7 +2347,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2338,7 +2376,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2367,7 +2405,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2396,7 +2434,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2425,7 +2463,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2454,7 +2492,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2483,7 +2521,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2512,7 +2550,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2541,7 +2579,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2570,7 +2608,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2599,7 +2637,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2628,7 +2666,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2657,7 +2695,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2686,7 +2724,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2715,7 +2753,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2744,7 +2782,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2774,7 +2812,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2803,7 +2841,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2832,7 +2870,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2894,7 +2932,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2923,7 +2961,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2952,7 +2990,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -2981,7 +3019,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -3010,7 +3048,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
@@ -3039,7 +3077,7 @@ carrier_event = {
 		name = "newfrontiers.back"
 		default_hide_option = yes
 		hidden_effect = {
-			owner = { country_event = { id = newfrontiers.105 } }
+			carrier_event = { id = newfrontiers.105 }
 		}
 	}
 	
