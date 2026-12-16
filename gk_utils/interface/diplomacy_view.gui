@@ -1,5 +1,5 @@
 # GK Utils overwrite of vanilla interface/diplomacy_view.gui
-# Version last updated: 4.5.2
+# Version last updated: 4.6.1
 # Changed: Share Contact button and label added to diplo_actions_window; actions_list shifted down to fit
 
 @dynamic_extra = 0.4
@@ -1174,6 +1174,14 @@ guiTypes = {
 				}
 			}
 
+			### Ideology
+			containerWindowType = {
+				name = "ideology_window"
+				position = { x = 300 y = 528 }
+				size = { width = 80 height = 80 }
+				clipping = no
+			}
+
 			##################################
 			# DIPLOMATIC ACTIONS WINDOW
 			##################################
@@ -1374,7 +1382,7 @@ guiTypes = {
 			}
 
 			containerWindowType = {
-				name = "favors_container"
+				name = "counter_container"
 				position = { x = 480 y = -55 }
 				orientation = lower_left
 				size = { width = 330 height = 38 }
@@ -1392,7 +1400,7 @@ guiTypes = {
 				}
 
 				buttonType = {
-					name = "decrease_favors"
+					name = "decrease_counter"
 					quadTextureSprite = "GFX_button_left"
 					position = { x = 55 y = 0 }
 					clicksound = "click"
@@ -1400,7 +1408,7 @@ guiTypes = {
 				}
 
 				buttonType = {
-					name = "increase_favors"
+					name = "increase_counter"
 					quadTextureSprite = "GFX_button_right"
 					position = { x = 155 y = 0 }
 					clicksound = "click"
@@ -1408,7 +1416,7 @@ guiTypes = {
 				}
 
 				instantTextBoxType={
-					name = "favors_amount"
+					name = "counter"
 					font = "cg_16b"
 					position = { x = 94 y = 11 }
 					maxWidth = 60

@@ -1,0 +1,49 @@
+# Version last updated: 4.6.1
+# Overwrites: HasEthicIcon
+# Reason: Add Individualist and Collectivist icons
+
+defined_text = {
+	name = HasEthicIcon
+	random = no
+	text = {
+		trigger = { has_ethic = ethic_pacifist }
+		localization_key = PACIFIST_ICON
+	}
+	text = {
+		trigger = { has_ethic = ethic_militarist }
+		localization_key = MILITARIST_ICON
+	}
+	text = {
+		trigger = {	has_ethic = ethic_xenophile	}
+		localization_key = XENOPHILE_ICON
+	}
+	text = {
+		trigger = {	has_ethic = ethic_xenophobe	}
+		localization_key = XENOPHOBE_ICON
+	}
+	text = {
+		trigger = {	has_ethic = ethic_egalitarian }
+		localization_key = EGALITARIAN_ICON
+	}
+	text = {
+		trigger = { has_ethic = ethic_authoritarian }
+		localization_key = AUTHORITARIAN_ICON
+	}
+	text = {
+		trigger = {	has_ethic = ethic_spiritualist }
+		localization_key = SPIRITUALIST_ICON
+	}
+	text = {
+		trigger = {	has_ethic = ethic_materialist }
+		localization_key = MATERIALIST_ICON
+	}
+	text = { # GK EC
+		trigger = { has_ethic = ethic_individualist }
+		localization_key = INDIVIDUALIST_ICON
+	}
+	text = { # GK EC
+		trigger = { has_ethic = ethic_collectivist }
+		localization_key = COLLECTIVIST_ICON
+	}
+	default = CLASS_PREFIX_NONE
+}

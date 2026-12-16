@@ -1,7 +1,7 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Overwrites: building_military_academy
 # Reason: Add the Stratocrat conversion tooltip; the building now feeds politician_is_stratocrat
-# Body synced to vanilla 4.4.5
+# Body synced to vanilla 4.6.1
 
 building_military_academy = {
 	base_buildtime = @b2_time

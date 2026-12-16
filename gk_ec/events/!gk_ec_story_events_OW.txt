@@ -23,6 +23,9 @@ country_event = {
 		trigger = {
 			switch = {
 				trigger = has_ethic
+				ethic_absolute_spiritualist = { text = story.1.desc.spiri }
+				ethic_absolute_xenophobe = { text = story.1.desc.phobe }
+				ethic_absolute_xenophile = { text = story.1.desc.phile }
 				ethic_fanatic_spiritualist = { text = story.1.desc.spiri }
 				ethic_fanatic_xenophobe = { text = story.1.desc.phobe }
 				ethic_fanatic_xenophile = { text = story.1.desc.phile }

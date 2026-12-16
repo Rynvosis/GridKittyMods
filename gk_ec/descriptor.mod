@@ -1,4 +1,4 @@
-version="v4.5.*"
+version="v4.6.*"
 tags={
 	"Overhaul"
 }
@@ -7,5 +7,5 @@ picture="thumbnail.png"
 dependencies={
 	"GridKitty's Utils"
 }
-supported_version="v4.5.*"
+supported_version="v4.6.*"
 remote_file_id="3675574882"

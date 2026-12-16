@@ -1,5 +1,5 @@
-# Version last updated: 4.4.3
-# Overwrite: ap_nihilistic_acquisition (remove ethics restriction)
+# Version last updated: 4.6.1
+# Overwrite: ap_nihilistic_acquisition (remove ethics restriction, mod-owned effect tooltip)
 
 ap_nihilistic_acquisition = {
 	potential = {
@@ -20,7 +20,7 @@ ap_nihilistic_acquisition = {
 	}
 
 	on_enabled = {
-		custom_tooltip = "allow_raiding"
+		custom_tooltip = "gk_allow_raiding_nihilistic" # was allow_raiding: shared vanilla key other mods can redefine
 	}
 
 	ai_weight = {

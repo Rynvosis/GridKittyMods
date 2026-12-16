@@ -1,4 +1,4 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # OW: All empires updated with 4th ethic point (Individualist/Collectivist) and 3rd civic for gk_ec compatibility
 
 # Tzynn
@@ -143,7 +143,7 @@ iferyx = {
 	adjective = "PRESCRIPTED_adjective_iferyx"
 	spawn_enabled = yes # yes / no / always
 
-	playable = has_not_megacorp
+	playable = has_not_megacorp_dlc
 
 	species = {
 		class = "MAM"

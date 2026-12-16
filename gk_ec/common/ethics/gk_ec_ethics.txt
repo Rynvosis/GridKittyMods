@@ -1,9 +1,35 @@
-ethic_fanatic_individualist = {
-	cost = 2
+# Version last updated: 4.6.1
+
+# Not playable, never randomized, and nothing grants it yet.
+ethic_absolute_individualist = {
+	cost = 3
 	category = "ind"
 	category_value = 0
 	use_for_pops = no
 	regular_variant = ethic_individualist
+	fanatic_variant = ethic_fanatic_individualist
+	playable = { always = no }
+	tags = {
+		ETHIC_ALLOWS_STRATIFIED_SOCIETY
+	}
+	country_modifier = {
+		pop_cat_ruler_bonus_workforce_mult = 0.30
+		country_trade_fee = -0.15
+		planet_civilians_trade_produces_add = 1
+		add_attunement_the_instrument_of_desire = @ethic_attunement4
+	}
+	random_weight = {
+		base = 0
+	}
+}
+
+ethic_fanatic_individualist = {
+	cost = 2
+	category = "ind"
+	category_value = 1
+	use_for_pops = no
+	regular_variant = ethic_individualist
+	absolute_variant = ethic_absolute_individualist
 	tags = {
 		ETHIC_ALLOWS_STRATIFIED_SOCIETY
 	}
@@ -20,8 +46,9 @@ ethic_fanatic_individualist = {
 ethic_individualist = {
 	cost = 1
 	category = "ind"
-	category_value = 1
+	category_value = 2
 	fanatic_variant = ethic_fanatic_individualist
+	absolute_variant = ethic_absolute_individualist
 	leader_background_job_weight = {
 		merchant = 25
 		clerk = 25
@@ -51,7 +78,7 @@ ethic_individualist = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_individualist = no
-			has_faction = gk_ec_individualist
+			has_faction_with_ethic = ethic_individualist
 		}
 	}
 	pop_attraction_tag = {
@@ -87,7 +114,7 @@ ethic_individualist = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_individualist
+				is_individualist = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -128,40 +155,29 @@ ethic_individualist = {
 
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				is_individualist = yes
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = { is_individualist = yes }
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 10
+			add = 15
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
 				has_observation_outpost = yes
-				observation_outpost_owner = { is_fanatic_individualist = yes }
+				observation_outpost_owner = { has_ethic = ethic_absolute_individualist }
 			}
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 5
+			add = 10
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_fanatic_individualist }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 5
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -171,24 +187,41 @@ ethic_individualist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_individualist = no
 			}
-			has_faction = gk_ec_individualist
+			has_faction_with_ethic = ethic_individualist
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_individualist
 		}
 		modifier = {
-			factor = 3
-			is_fanatic_individualist = yes
+			add = 2
+			has_ethic = ethic_fanatic_individualist
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_individualist
 		}
 
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = individualist
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = individualist
+			}
+			desc = FROM_EMPIRE
+		}
 	}
-	# from = planet
+	# This = Pop group
+	# From = Planet
 	pop_attraction = {
 		base = 1
 
@@ -204,33 +237,69 @@ ethic_individualist = {
 		}
 
 		modifier = {
+			add = 0.25
+			has_trait = "trait_thrifty"
+		}
+		modifier = {
+			add = 0.1
+			has_trait = "trait_solitary"
+		}
+		modifier = {
+			add = -0.25
+			has_trait = "trait_communal"
+		}
+
+		modifier = {
 			factor = 0
 			has_trait = trait_hive_mind
 		}
 		modifier = {
-			factor = 1.25
-			has_trait = "trait_thrifty"
-		}
-		modifier = {
-			factor = 1.1
-			has_trait = "trait_solitary"
-		}
-		modifier = {
-			factor = 0.75
-			has_trait = "trait_communal"
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = individualist
+				}
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 }
 
 ####
 
-ethic_fanatic_collectivist = {
-	cost = 2
+# Not playable, never randomized, and nothing grants it yet.
+ethic_absolute_collectivist = {
+	cost = 3
 	category = "ind"
-	category_value = 4
+	category_value = 6
 	category_opposite = yes
 	use_for_pops = no
 	regular_variant = ethic_collectivist
+	fanatic_variant = ethic_fanatic_collectivist
+	playable = { always = no }
+	tags = {
+		ETHIC_ALLOWS_UTOPIA
+	}
+	country_modifier = {
+		pop_amenities_usage_mult = -0.15
+		pop_housing_usage_mult = -0.15
+		pop_cat_worker_bonus_workforce_mult = 0.30
+		pop_civilian_bonus_workforce_mult = 0.15
+		add_attunement_the_composer_of_strands = @ethic_attunement4
+	}
+	random_weight = {
+		base = 0
+	}
+}
+
+ethic_fanatic_collectivist = {
+	cost = 2
+	category = "ind"
+	category_value = 5
+	category_opposite = yes
+	use_for_pops = no
+	regular_variant = ethic_collectivist
+	absolute_variant = ethic_absolute_collectivist
 	tags = {
 		ETHIC_ALLOWS_UTOPIA
 	}
@@ -248,9 +317,10 @@ ethic_fanatic_collectivist = {
 ethic_collectivist = {
 	cost = 1
 	category = "ind"
-	category_value = 3
+	category_value = 4
 	category_opposite = yes
 	fanatic_variant = ethic_fanatic_collectivist
+	absolute_variant = ethic_absolute_collectivist
 	leader_background_job_weight = {
 		farmer = 25
 		miner = 25
@@ -282,7 +352,7 @@ ethic_collectivist = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_collectivist = no
-			has_faction = gk_ec_collectivist
+			has_faction_with_ethic = ethic_collectivist
 		}
 	}
 	pop_attraction_tag = {
@@ -318,7 +388,7 @@ ethic_collectivist = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_collectivist
+				is_collectivist = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -348,40 +418,29 @@ ethic_collectivist = {
 
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				is_collectivist = yes
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = { is_collectivist = yes }
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 10
+			add = 15
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
 				has_observation_outpost = yes
-				observation_outpost_owner = { is_fanatic_collectivist = yes }
+				observation_outpost_owner = { has_ethic = ethic_absolute_collectivist }
 			}
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 5
+			add = 10
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_fanatic_collectivist }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 5
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -391,24 +450,41 @@ ethic_collectivist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_collectivist = no
 			}
-			has_faction = gk_ec_collectivist
+			has_faction_with_ethic = ethic_collectivist
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_collectivist
 		}
 		modifier = {
-			factor = 3
-			is_fanatic_collectivist = yes
+			add = 2
+			has_ethic = ethic_fanatic_collectivist
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_collectivist
 		}
 
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = collectivist
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = collectivist
+			}
+			desc = FROM_EMPIRE
+		}
 	}
-	# from = planet
+	# This = Pop group
+	# From = Planet
 	pop_attraction = {
 		base = 1
 
@@ -424,20 +500,30 @@ ethic_collectivist = {
 		}
 
 		modifier = {
+			add = 0.25
+			has_trait = "trait_communal"
+		}
+		modifier = {
+			add = 0.1
+			has_trait = "trait_docile"
+		}
+		modifier = {
+			add = -0.25
+			has_trait = "trait_solitary"
+		}
+
+		modifier = {
 			factor = 0
 			has_trait = trait_hive_mind
 		}
 		modifier = {
-			factor = 1.25
-			has_trait = "trait_communal"
-		}
-		modifier = {
-			factor = 1.1
-			has_trait = "trait_docile"
-		}
-		modifier = {
-			factor = 0.75
-			has_trait = "trait_solitary"
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = collectivist
+				}
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 }

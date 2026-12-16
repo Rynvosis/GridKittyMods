@@ -1,4 +1,4 @@
-# Version last updated: 4.5.2
+# Version last updated: 4.6.1
 # Overwrites: enclave.2, enclave.205
 # Re-derived from CURRENT vanilla 4.4.1 (overlord_enclaves_events.txt) with the
 #   mod's privateer deltas re-applied on top. Event bodies are copied VERBATIM
@@ -126,6 +126,12 @@ fleet_event = {
 				}
 			}
 			modifier = {
+				factor = 20
+				owner = {
+					has_ethic = ethic_absolute_militarist
+				}
+			}
+			modifier = {
 				factor = 5
 				owner = {
 					is_megacorp = yes
@@ -211,6 +217,12 @@ fleet_event = {
 				factor = 10
 				owner = {
 					has_ethic = ethic_fanatic_militarist
+				}
+			}
+			modifier = {
+				factor = 20
+				owner = {
+					has_ethic = ethic_absolute_militarist
 				}
 			}
 			modifier = {

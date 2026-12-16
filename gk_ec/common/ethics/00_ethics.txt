@@ -1,23 +1,53 @@
-# Version last updated: 4.5.2
-# Overwrites: all vanilla ethics (4-axis wheel repositioning + Authoritarian enforcer/slave rework)
+# Version last updated: 4.6.1
+# Overwrites: all vanilla ethics (Authoritarian enforcer/slave rework, Gestalt cost for the 4-point budget)
 
-####
-
-ethic_fanatic_authoritarian = {
-	cost = 2
+ethic_absolute_authoritarian = {
+	cost = 3
 	category = "col"
 	category_value = 0
 
 	use_for_pops = no
 
+	fanatic_variant = ethic_fanatic_authoritarian
+	regular_variant = ethic_authoritarian
+
+	country_modifier = {
+		show_only_custom_tooltip = yes
+		custom_tooltip = GK_EC_AUTH_TT_ABSOLUTE
+		country_ethic_influence_produces_add = 1.5
+		enforcer_jobs_bonus_workforce_mult = 0.30 # was pop_cat_worker_bonus_workforce_mult = 0.15
+		pop_slave_bonus_workforce_mult = 0.15
+		add_attunement_the_instrument_of_desire = @ethic_attunement4
+	}
+
+	tags = {
+		ETHIC_ALLOWS_CRUSHING
+		ETHIC_ALLOWS_STRATIFIED_SOCIETY
+		ETHIC_ALLOWS_SLAVERY
+		ETHIC_ONLY_AUTOCRACY
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
+	}
+}
+
+ethic_fanatic_authoritarian = {
+	cost = 2
+	category = "col"
+	category_value = 1
+
+	use_for_pops = no
+
+	absolute_variant = ethic_absolute_authoritarian
 	regular_variant = ethic_authoritarian
 
 	country_modifier = {
 		show_only_custom_tooltip = yes
 		custom_tooltip = GK_EC_AUTH_TT_FANATIC
 		country_ethic_influence_produces_add = 1
-		enforcer_jobs_bonus_workforce_mult = 0.20
-		pop_slave_bonus_workforce_mult = 0.10 # was pop_cat_slave_bonus_workforce_mult (renamed in 4.4)
+		enforcer_jobs_bonus_workforce_mult = 0.20 # was pop_cat_worker_bonus_workforce_mult = 0.1
+		pop_slave_bonus_workforce_mult = 0.10
 		add_attunement_the_instrument_of_desire = @ethic_attunement2
 	}
 
@@ -35,24 +65,17 @@ ethic_fanatic_authoritarian = {
 ethic_authoritarian = {
 	cost = 1
 	category = "col"
-	category_value = 1
+	category_value = 2
 
+	absolute_variant = ethic_absolute_authoritarian
 	fanatic_variant = ethic_fanatic_authoritarian
-
-	leader_background_job_weight = {
-		politician = 25
-		noble = 25
-		executive = 25
-		bureaucrat = 25
-		manager = 25
-	}
 
 	country_modifier = {
 		show_only_custom_tooltip = yes
 		custom_tooltip = GK_EC_AUTH_TT_REGULAR
 		country_ethic_influence_produces_add = 0.5
-		enforcer_jobs_bonus_workforce_mult = 0.10
-		pop_slave_bonus_workforce_mult = 0.05 # was pop_cat_slave_bonus_workforce_mult (renamed in 4.4)
+		enforcer_jobs_bonus_workforce_mult = 0.10 # was pop_cat_worker_bonus_workforce_mult = 0.05
+		pop_slave_bonus_workforce_mult = 0.05
 		add_attunement_the_instrument_of_desire = @ethic_attunement1
 	}
 
@@ -76,7 +99,7 @@ ethic_authoritarian = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_authoritarian = no
-			has_faction = totalitarian
+			has_faction_with_ethic = ethic_authoritarian
 		}
 	}
 	pop_attraction_tag = {
@@ -230,7 +253,7 @@ ethic_authoritarian = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_authoritarian
+				is_authoritarian = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -239,36 +262,19 @@ ethic_authoritarian = {
 	# This = Country
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_authoritarian
-				has_ethic = ethic_fanatic_authoritarian
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_authoritarian
-								has_ethic = ethic_authoritarian
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_authoritarian }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -278,7 +284,7 @@ ethic_authoritarian = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -288,21 +294,21 @@ ethic_authoritarian = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_authoritarian = no
 			}
-			has_faction = totalitarian
+			has_faction_with_ethic = ethic_authoritarian
 		}
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|authoritarian|
+			add = value:ethics_from_overlord|ETHIC|authoritarian|
 			desc = FROM_OVERLORD
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_federation = yes
 			federation = {
 				has_federation_type = hegemony_federation
@@ -310,41 +316,58 @@ ethic_authoritarian = {
 			desc = FROM_FEDERATION
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_authoritarian
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_authoritarian
 		}
 		modifier = {
-			factor = 1.25
+			add = 3
+			has_ethic = ethic_absolute_authoritarian
+		}
+		modifier = {
+			add = 0.25
 			has_election_type = none
 			desc = FROM_AUTHORITY
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			has_election_type = democratic
 			desc = FROM_AUTHORITY
 		}
 
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|authoritarian|
+			add = value:count_councilors_with_ethic|ETHIC|authoritarian|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|authoritarian|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		modifier = {
-			factor = value:authoritarian_ethics_from_relations
+			add = value:authoritarian_ethics_from_relations
 			check_variable_arithmetic = {
 				which = value:authoritarian_ethics_from_relations
-				value != 1
+				value != 0
 			}
 			desc = FROM_RELATIONS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = authoritarian
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = authoritarian
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -365,11 +388,7 @@ ethic_authoritarian = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 1.25
+			add = 0.25
 			OR = {
 				has_trait = "trait_decadent"
 				has_trait = "trait_robot_decadent"
@@ -377,7 +396,7 @@ ethic_authoritarian = {
 			desc = HAS_DECADENT_TRAIT
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			is_enslaved = no
 			from = {
 				any_enslaved_species = {
@@ -388,7 +407,7 @@ ethic_authoritarian = {
 			desc = FROM_SAME_SPECIES_SLAVES
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			is_enslaved = no
 			from = {
 				any_enslaved_species = {
@@ -405,7 +424,7 @@ ethic_authoritarian = {
 			desc = FROM_OTHER_SPECIES_SLAVES
 		}
 		modifier = {
-			factor = 1.2
+			add = 0.2
 			has_citizenship_rights = yes
 			from = {
 				any_owned_species = {
@@ -419,25 +438,38 @@ ethic_authoritarian = {
 			desc = FROM_NON_CITIZENS
 		}
 		modifier = {
-			factor = value:authoritarian_ethics_from_living_standards
+			add = value:authoritarian_ethics_from_living_standards
 			check_variable_arithmetic = {
 				which = value:authoritarian_ethics_from_living_standards
-				value != 1
+				value != 0
 			}
 			desc = FROM_LIVING_STANDARDS
+		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = authoritarian
+				}
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 }
 
-####
-
-ethic_fanatic_egalitarian = {
-	cost = 2
+ethic_absolute_egalitarian = {
+	cost = 3
 	category = "col"
-	category_value = 4
+	category_value = 6
 
 	category_opposite = yes
 
+	fanatic_variant = ethic_fanatic_egalitarian
 	regular_variant = ethic_egalitarian
 
 	use_for_pops = no
@@ -448,8 +480,37 @@ ethic_fanatic_egalitarian = {
 	}
 
 	country_modifier = {
-	    pop_factions_produces_mult = 0.30
-	    pop_cat_specialist_bonus_workforce_mult = 0.1
+		pop_factions_produces_mult = 0.45
+		pop_cat_specialist_bonus_workforce_mult = 0.15
+		planet_civilians_unity_produces_add = 1
+		add_attunement_the_composer_of_strands = @ethic_attunement4
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
+	}
+}
+
+ethic_fanatic_egalitarian = {
+	cost = 2
+	category = "col"
+	category_value = 5
+
+	category_opposite = yes
+
+	absolute_variant = ethic_absolute_egalitarian
+	regular_variant = ethic_egalitarian
+
+	use_for_pops = no
+
+	tags = {
+		ETHIC_ONLY_DEMOCRACY
+		ETHIC_ALLOWS_UTOPIA
+	}
+
+	country_modifier = {
+		pop_factions_produces_mult = 0.30
+		pop_cat_specialist_bonus_workforce_mult = 0.1
 		add_attunement_the_composer_of_strands = @ethic_attunement2
 	}
 
@@ -461,8 +522,9 @@ ethic_fanatic_egalitarian = {
 ethic_egalitarian = {
 	cost = 1
 	category = "col"
-	category_value = 3
+	category_value = 4
 
+	absolute_variant = ethic_absolute_egalitarian
 	fanatic_variant = ethic_fanatic_egalitarian
 
 	category_opposite = yes
@@ -470,24 +532,6 @@ ethic_egalitarian = {
 	tags = {
 		ETHIC_NEVER_AUTOCRACY
 		ETHIC_ALLOWS_UTOPIA
-	}
-
-	leader_background_job_weight = {
-		colonist = 25
-		culture_worker = 25
-		pearl_diver = 25
-		clerk = 25
-		technician = 25
-		miner = 25
-		crystal_miner = 25
-		gas_extractor = 25
-		mote_harvester = 25
-		farmer = 25
-		scrap_miner = 25
-		angler = 25
-		ranger = 25
-		squire = 25
-		puddle_technician = 25
 	}
 
 	country_modifier = {
@@ -511,7 +555,7 @@ ethic_egalitarian = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_egalitarian = no
-			has_faction = progressive
+			has_faction_with_ethic = ethic_egalitarian
 		}
 	}
 
@@ -642,7 +686,7 @@ ethic_egalitarian = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_egalitarian
+				is_egalitarian = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -651,36 +695,19 @@ ethic_egalitarian = {
 	# This = Country
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_egalitarian
-				has_ethic = ethic_fanatic_egalitarian
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_egalitarian
-								has_ethic = ethic_egalitarian
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_egalitarian }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -690,7 +717,7 @@ ethic_egalitarian = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -700,41 +727,45 @@ ethic_egalitarian = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_egalitarian = no
 			}
-			has_faction = progressive
+			has_faction_with_ethic = ethic_egalitarian
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_egalitarian
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_egalitarian
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_egalitarian
 		}
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|egalitarian|
+			add = value:ethics_from_overlord|ETHIC|egalitarian|
 			desc = FROM_OVERLORD
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			is_country_type = default
 			has_election_type = none
 			desc = FROM_AUTHORITY
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			is_country_type = default
 			has_election_type = democratic
 			desc = FROM_AUTHORITY
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			any_owned_species = {
 				is_robotic = no
 				NOT = { is_same_species = root }
@@ -754,21 +785,34 @@ ethic_egalitarian = {
 
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|egalitarian|
+			add = value:count_councilors_with_ethic|ETHIC|egalitarian|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|egalitarian|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		modifier = {
-			factor = value:egalitarian_ethics_from_relations
+			add = value:egalitarian_ethics_from_relations
 			check_variable_arithmetic = {
 				which = value:egalitarian_ethics_from_relations
-				value != 1
+				value != 0
 			}
 			desc = FROM_RELATIONS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = egalitarian
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = egalitarian
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -789,11 +833,7 @@ ethic_egalitarian = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 0.5
+			add = -0.5
 			OR = {
 				has_trait = "trait_decadent"
 				has_trait = "trait_robot_decadent"
@@ -801,17 +841,17 @@ ethic_egalitarian = {
 			desc = HAS_DECADENT_TRAIT
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			has_citizenship_rights = no
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			is_enslaved = yes
 			is_robot_pop_group = no
 			desc = FROM_SLAVERY
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			owner = { is_authoritarian = no }
 			OR = {
 				has_living_standard = { type = living_standard_utopian }
@@ -821,13 +861,25 @@ ethic_egalitarian = {
 			}
 			desc = FROM_LIVING_STANDARDS
 		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = egalitarian
+				}
+			}
+			desc = FROM_EMPIRE
+		}
 	}
 }
 
-####
-
-ethic_fanatic_xenophobe = {
-	cost = 2
+ethic_absolute_xenophobe = {
+	cost = 3
 	category = "xen"
 	category_value = 0
 
@@ -835,6 +887,54 @@ ethic_fanatic_xenophobe = {
 
 	use_for_pops = no
 
+	fanatic_variant = ethic_fanatic_xenophobe
+	regular_variant = ethic_xenophobe
+
+	tags = {
+		ETHIC_ALLOWS_PURGE
+		ETHIC_ALLOWS_SLAVERY
+		ETHIC_ALLOWS_NATIVE_SUPREMACY
+		ETHIC_REDUCED_DIPLOMACY
+		ETHIC_NEVER_ALIEN_CITIZENSHIP
+		ETHIC_NEVER_ALIEN_MILITARY_SERVICE
+		ETHIC_NO_REFUGEES
+	}
+
+	country_modifier = {
+		founder_species_growth_mult = 0.30
+		add_attunement_the_eater_of_worlds = @ethic_attunement4
+		refugee_attraction = -0.45
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			is_nomadic = no
+		}
+		country_starbase_influence_cost_mult = -0.6
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			is_nomadic = yes
+		}
+		megastructures_arkships_influence_cost_mult = -0.15
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
+	}
+}
+
+ethic_fanatic_xenophobe = {
+	cost = 2
+	category = "xen"
+	category_value = 1
+
+	xenophobe = yes #used for a few hardcoded checks (mainly tooltips)
+
+	use_for_pops = no
+
+	absolute_variant = ethic_absolute_xenophobe
 	regular_variant = ethic_xenophobe
 
 	tags = {
@@ -878,10 +978,11 @@ ethic_fanatic_xenophobe = {
 ethic_xenophobe = {
 	cost = 1
 	category = "xen"
-	category_value = 1
+	category_value = 2
 
 	xenophobe = yes #used for a few hardcoded checks (mainly tooltips)
 
+	absolute_variant = ethic_absolute_xenophobe
 	fanatic_variant = ethic_fanatic_xenophobe
 
 	tags = {
@@ -927,10 +1028,7 @@ ethic_xenophobe = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_xenophobe = no
-			OR = {
-				has_faction = supremacist
-				has_faction = isolationist
-			}
+			has_faction_with_ethic = ethic_xenophobe
 		}
 	}
 	pop_attraction_tag = {
@@ -1104,7 +1202,7 @@ ethic_xenophobe = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_xenophobe
+				is_xenophobe = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -1114,72 +1212,46 @@ ethic_xenophobe = {
 	country_attraction = {
 		base = 1
 		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_xenophobe
-				has_ethic = ethic_fanatic_xenophobe
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_xenophobe
-								has_ethic = ethic_xenophobe
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
-		modifier = {
-			factor = 2
+			add = 1
 			is_country_type = default
 			is_xenophobe = no
-			OR = {
-				has_faction = supremacist
-				has_faction = isolationist
-			}
+			has_faction_with_ethic = ethic_xenophobe
 			desc = FROM_XENOPHOBIC_FACTIONS
 		}
 
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_xenophobe
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_xenophobe
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_xenophobe
 		}
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|xenophobe|
+			add = value:ethics_from_overlord|ETHIC|xenophobe|
 			desc = FROM_OVERLORD
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_valid_civic = civic_inwards_perfection
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_valid_civic = civic_fanatic_purifiers
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			allows_alien_leaders = yes
 			desc = FROM_XENO_LEADERS
 		}
 		modifier = {
-			factor = 3.0
+			add = 2
 			any_war = {
 				any_defender = {
 					is_same_value = prevprev
@@ -1191,7 +1263,7 @@ ethic_xenophobe = {
 			desc = FROM_DEFENSIVE_XENO_WAR
 		}
 		modifier = {
-			factor = 2.0
+			add = 1
 			species = { is_robotic = no }
 			any_relation = {
 				NOT = { is_same_species = root }
@@ -1202,7 +1274,7 @@ ethic_xenophobe = {
 			desc = FROM_RELATIONS_SLAVERY
 		}
 		modifier = {
-			factor = 3.0
+			add = 2
 			any_relation = {
 				has_opinion_modifier = {
 					who = root
@@ -1212,7 +1284,7 @@ ethic_xenophobe = {
 			desc = FROM_HOMICIDAL_EMPIRES
 		}
 		modifier = {
-			factor = 4.0
+			add = 3
 			any_relation = {
 				has_opinion_modifier = {
 					who = root
@@ -1224,7 +1296,17 @@ ethic_xenophobe = {
 		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_xenophobe }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -1234,7 +1316,7 @@ ethic_xenophobe = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -1246,21 +1328,34 @@ ethic_xenophobe = {
 
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|xenophobe|
+			add = value:count_councilors_with_ethic|ETHIC|xenophobe|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|xenophobe|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		modifier = {
-			factor = value:xenophobe_ethics_from_relations
+			add = value:xenophobe_ethics_from_relations
 			check_variable_arithmetic = {
 				which = value:xenophobe_ethics_from_relations
-				value != 1
+				value != 0
 			}
 			desc = FROM_RELATIONS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = xenophobe
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = xenophobe
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -1281,11 +1376,7 @@ ethic_xenophobe = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 2.0
+			add = 1
 			is_enslaved = no
 			is_being_purged = no
 			from = {
@@ -1297,7 +1388,7 @@ ethic_xenophobe = {
 			desc = FROM_OTHER_SPECIES_SLAVE
 		}
 		modifier = {
-			factor = 0.5
+			add = -0.5
 			is_enslaved = no
 			is_being_purged = no
 			from = {
@@ -1312,7 +1403,7 @@ ethic_xenophobe = {
 			desc = FROM_OTHER_SPECIES_FREE
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			from = {
 				any_owned_species = {
 					NOT = { is_same_species = root }
@@ -1322,7 +1413,7 @@ ethic_xenophobe = {
 			desc = FROM_OTHER_SPECIES_REPUGNANT
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			NOT = { has_trait = trait_noxious }
 			from = {
 				any_owned_species = {
@@ -1332,18 +1423,69 @@ ethic_xenophobe = {
 			}
 			desc = FROM_OTHER_SPECIES_NOXIOUS
 		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = xenophobe
+				}
+			}
+			desc = FROM_EMPIRE
+		}
+	}
+}
+
+ethic_absolute_xenophile = {
+	cost = 3
+	category = "xen"
+	category_value = 6
+
+	xenophile = yes #used for a few hardcoded checks (mainly tooltips)
+
+	category_opposite = yes
+
+	fanatic_variant = ethic_fanatic_xenophile
+	regular_variant = ethic_xenophile
+
+	use_for_pops = no
+
+	tags = {
+		ETHIC_IMPROVED_DIPLOMACY
+		ETHIC_ALWAYS_REFUGEES
+		ETHIC_DISALLOWS_SLAVERY
+		ETHIC_DISALLOWS_DISPLACE
+	}
+
+	country_modifier = {
+		planet_jobs_trade_produces_mult = 0.30
+		envoys_add = 3
+		show_only_custom_tooltip = no
+		add_attunement_the_cradle_of_souls = @ethic_attunement4
+		custom_tooltip = abs_xenophile_insight_gain # handled in add_observation_insight_effect
+		custom_tooltip = abs_xenophile_council_species_councilor_skill # handled through absolute_xenophile_councilor_skill static modifier
+		refugee_attraction = 0.45
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
 	}
 }
 
 ethic_fanatic_xenophile = {
 	cost = 2
 	category = "xen"
-	category_value = 4
+	category_value = 5
 
 	xenophile = yes #used for a few hardcoded checks (mainly tooltips)
 
 	category_opposite = yes
 
+	absolute_variant = ethic_absolute_xenophile
 	regular_variant = ethic_xenophile
 
 	use_for_pops = no
@@ -1358,9 +1500,9 @@ ethic_fanatic_xenophile = {
 	country_modifier = {
 		planet_jobs_trade_produces_mult = 0.20
 		envoys_add = 2
+		add_attunement_the_cradle_of_souls = @ethic_attunement2
 		show_only_custom_tooltip = no
 		custom_tooltip = fan_xenophile_insight_gain
-		add_attunement_the_cradle_of_souls = @ethic_attunement2
 		refugee_attraction = 0.30
 	}
 
@@ -1372,12 +1514,13 @@ ethic_fanatic_xenophile = {
 ethic_xenophile = {
 	cost = 1
 	category = "xen"
-	category_value = 3
+	category_value = 4
 
 	xenophile = yes #used for a few hardcoded checks (mainly tooltips)
 
 	category_opposite = yes
 
+	absolute_variant = ethic_absolute_xenophile
 	fanatic_variant = ethic_fanatic_xenophile
 
 	tags = {
@@ -1385,10 +1528,6 @@ ethic_xenophile = {
 		ETHIC_ALWAYS_REFUGEES
 		ETHIC_DISALLOWS_SLAVERY
 		ETHIC_DISALLOWS_DISPLACE
-	}
-
-	leader_background_job_weight = {
-		xeno_zoo_keeper = 25
 	}
 
 	country_modifier = {
@@ -1414,7 +1553,7 @@ ethic_xenophile = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_xenophile = no
-			has_faction = xenoist
+			has_faction_with_ethic = ethic_xenophile
 		}
 	}
 	pop_attraction_tag = {
@@ -1579,7 +1718,7 @@ ethic_xenophile = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_xenophile
+				is_xenophile = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -1589,70 +1728,47 @@ ethic_xenophile = {
 	country_attraction = {
 		base = 1
 		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_xenophile
-				has_ethic = ethic_fanatic_xenophile
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_xenophile
-								has_ethic = ethic_xenophile
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
-		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_xenophile = no
 			}
-			has_faction = xenoist
+			has_faction_with_ethic = ethic_xenophile
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_xenophile
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_xenophile
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_xenophile
 		}
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|xenophile|
+			add = value:ethics_from_overlord|ETHIC|xenophile|
 			desc = FROM_OVERLORD
 		}
 		modifier = {
-			factor = 0.5
+			add = -0.5
 			has_valid_civic = civic_inwards_perfection
 		}
 		modifier = {
-			factor = 0.33
+			add = -0.67
 			has_valid_civic = civic_fanatic_purifiers
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			is_country_type = default
 			allows_alien_leaders = yes
 			desc = FROM_XENO_LEADERS
 		}
 		modifier = {
-			factor = 0.25
+			add = -0.75
 			any_relation = {
 				has_opinion_modifier = {
 					who = root
@@ -1663,7 +1779,7 @@ ethic_xenophile = {
 			desc = FROM_XENO_PURGE
 		}
 		modifier = {
-			factor = 0.35
+			add = -0.65
 			any_relation = {
 				has_opinion_modifier = {
 					who = root
@@ -1673,7 +1789,7 @@ ethic_xenophile = {
 			desc = FROM_HOMICIDAL_EMPIRES
 		}
 		modifier = {
-			factor = 0.5
+			add = -0.5
 			is_same_species = root
 			any_relation = {
 				NOT = { is_same_species = root }
@@ -1686,7 +1802,17 @@ ethic_xenophile = {
 		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_xenophile }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -1696,7 +1822,7 @@ ethic_xenophile = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -1707,21 +1833,34 @@ ethic_xenophile = {
 		}
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|xenophile|
+			add = value:count_councilors_with_ethic|ETHIC|xenophile|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|xenophile|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		modifier = {
-			factor = value:xenophile_ethics_from_relations
+			add = value:xenophile_ethics_from_relations
 			check_variable_arithmetic = {
 				which = value:xenophile_ethics_from_relations
-				value != 1
+				value != 0
 			}
 			desc = FROM_RELATIONS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = xenophile
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = xenophile
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -1742,18 +1881,14 @@ ethic_xenophile = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 2
+			add = 1
 			NOT = { is_same_species = from.owner }
 			has_citizenship_rights = yes
 			is_enslaved = no
 			desc = FROM_SPECIES_RIGHTS
 		}
 		modifier = {
-			factor = 2.0
+			add = 1
 			is_enslaved = no
 			from = {
 				any_owned_pop_group = {
@@ -1768,7 +1903,7 @@ ethic_xenophile = {
 			desc = FROM_OTHER_SPECIES_FREE
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			from = {
 				any_owned_species = {
 					NOT = { is_same_species = root }
@@ -1778,11 +1913,11 @@ ethic_xenophile = {
 			desc = FROM_OTHER_SPECIES_CHARISMATIC
 		}
 		modifier = {
-			factor = 0.5
+			add = -0.5
 			has_trait = trait_necrophage
 		}
 		modifier = {
-			factor = 1.1
+			add = 0.1
 			from = {
 				has_branch_office = yes
 				has_holding = {
@@ -1792,17 +1927,72 @@ ethic_xenophile = {
 			}
 			desc = FROM_BRANCH_OFFICES
 		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = xenophile
+				}
+			}
+			desc = FROM_EMPIRE
+		}
 	}
 }
 
-ethic_fanatic_militarist = {
-	cost = 2
+ethic_absolute_militarist = {
+	cost = 3
 	category = "mil"
 	category_value = 0
 
 	use_for_pops = no
 
 	regular_variant = ethic_militarist
+	fanatic_variant = ethic_fanatic_militarist
+
+	tags = {
+		ETHIC_ALLOW_NO_RETREAT
+	}
+
+	country_modifier = {
+		ship_fire_rate_mult = 0.30
+		country_war_exhaustion_mult = -0.5
+		country_naval_cap_mult = 0.1
+		add_attunement_the_eater_of_worlds = @ethic_attunement4
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			is_nomadic = no
+		}
+		country_claim_influence_cost_mult = -0.3
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			is_nomadic = yes
+		}
+		scavenge_debris_mult = 0.15
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
+	}
+}
+
+ethic_fanatic_militarist = {
+	cost = 2
+	category = "mil"
+	category_value = 1
+
+	use_for_pops = no
+
+	regular_variant = ethic_militarist
+	absolute_variant = ethic_absolute_militarist
 
 	tags = {
 		ETHIC_ALLOW_NO_RETREAT
@@ -1836,20 +2026,13 @@ ethic_fanatic_militarist = {
 ethic_militarist = {
 	cost = 1
 	category = "mil"
-	category_value = 1
+	category_value = 2
 
 	fanatic_variant = ethic_fanatic_militarist
+	absolute_variant = ethic_absolute_militarist
 
 	tags = {
 		ETHIC_ALLOW_NO_RETREAT
-	}
-
-	leader_background_job_weight = {
-		knight_commander = 25
-		enforcer = 25
-		duelist = 25
-		knight = 25
-		soldier = 25
 	}
 
 	country_modifier = {
@@ -1886,7 +2069,7 @@ ethic_militarist = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_militarist = no
-			has_faction = imperialist
+			has_faction_with_ethic = ethic_militarist
 		}
 	}
 	pop_attraction_tag = {
@@ -2062,7 +2245,7 @@ ethic_militarist = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_militarist
+				is_militarist = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -2080,45 +2263,18 @@ ethic_militarist = {
 	# This = Country
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_militarist
-				has_ethic = ethic_fanatic_militarist
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_militarist
-								has_ethic = ethic_militarist
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_militarist = no
 			}
-			has_faction = imperialist
+			has_faction_with_ethic = ethic_militarist
 		}
 
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_federation = yes
 			federation = {
 				has_federation_type = military_federation
@@ -2127,29 +2283,32 @@ ethic_militarist = {
 		}
 
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_militarist
 		}
-
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_militarist
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_militarist
 		}
 
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|militarist|
+			add = value:ethics_from_overlord|ETHIC|militarist|
 			desc = FROM_OVERLORD
 		}
 
 		modifier = {
-			factor = 0.33
+			add = -0.67
 			has_valid_civic = civic_inwards_perfection
 		}
 
 		modifier = {
-			factor = value:militarist_ethics_from_peace
+			add = value:militarist_ethics_from_peace
 			is_country_type = default
 			years_of_peace = {
 				value > 20
@@ -2159,12 +2318,12 @@ ethic_militarist = {
 		}
 
 		modifier = {
-			factor = 2.0
+			add = 1
 			is_at_war = yes
 			desc = FROM_WARS
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			is_at_war = yes
 			any_war = {
 				any_war_participant = {
@@ -2175,12 +2334,12 @@ ethic_militarist = {
 			desc = FROM_RIVAL_WARS
 		}
 		modifier = {
-			factor = 2.0
+			add = 1
 			recently_lost_war = yes
 			desc = FROM_RECENT_LOSS
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			any_neighbor_country = {
 				OR = {
 					is_hostile_to = root
@@ -2191,7 +2350,7 @@ ethic_militarist = {
 			desc = FROM_HOSTILE_NEIGHBORS
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			any_rival_country = {
 				is_neighbor_of = root
 				relative_power = {
@@ -2205,7 +2364,17 @@ ethic_militarist = {
 
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_militarist }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -2215,7 +2384,7 @@ ethic_militarist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -2225,7 +2394,7 @@ ethic_militarist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2 #If the empire is losing planets, militarism should increase
+			add = 1 #If the empire is losing planets, militarism should increase
 			any_relation = {
 				any_owned_planet = {
 					is_original_owner = root
@@ -2234,26 +2403,39 @@ ethic_militarist = {
 			desc = FROM_STOLEN_PLANETS
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			has_policy_flag = no_wars
 		}
 
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|militarist|
+			add = value:count_councilors_with_ethic|ETHIC|militarist|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|militarist|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		#Cyber Creed War
 		modifier = {
-			factor = 1
+			add = 0
 			is_country_type = default
 			has_country_flag = cybernetic_creed_war
 			desc = FROM_CREED
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = militarist
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = militarist
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -2274,38 +2456,80 @@ ethic_militarist = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 1.1
+			add = 0.1
 			has_trait = "trait_strong"
 		}
 		modifier = {
-			factor = 1.2
+			add = 0.2
 			has_trait = "trait_very_strong"
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			has_trait = "trait_weak"
 		}
 		modifier = {
-			factor = 3.0
+			add = 2
 			from = {
 				NOT = { is_controlled_by = from.owner }
 			}
 			desc = FROM_OCCUPIED_PLANET
 		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = militarist
+				}
+			}
+			desc = FROM_EMPIRE
+		}
+	}
+}
+
+ethic_absolute_pacifist = {
+	cost = 3
+	category = "mil"
+	category_value = 6
+
+	category_opposite = yes
+
+	fanatic_variant = ethic_fanatic_pacifist
+	regular_variant = ethic_pacifist
+
+	use_for_pops = no
+
+	tags = {
+		ETHIC_DISALLOW_OFFENSIVE_WARS
+		ETHIC_DISALLOW_FULL_BOMBARDMENT
+	}
+
+	country_modifier = {
+		empire_size_pops_mult = -0.30
+		planet_stability_add = 15
+		add_attunement_the_cradle_of_souls = @ethic_attunement4
+		the_eater_of_worlds_attunement_mult = -0.45
+		show_only_custom_tooltip = no
+		custom_tooltip = abs_pacifist_stability_job_output # handled in buildings/on_all_capital_buildings
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
 	}
 }
 
 ethic_fanatic_pacifist = {
 	cost = 2
 	category = "mil"
-	category_value = 4
+	category_value = 5
 
 	category_opposite = yes
 
+	absolute_variant = ethic_absolute_pacifist
 	regular_variant = ethic_pacifist
 
 	use_for_pops = no
@@ -2330,19 +2554,12 @@ ethic_fanatic_pacifist = {
 ethic_pacifist = {
 	cost = 1
 	category = "mil"
-	category_value = 3
+	category_value = 4
 
 	category_opposite = yes
 
+	absolute_variant = ethic_absolute_pacifist
 	fanatic_variant = ethic_fanatic_pacifist
-
-	leader_background_job_weight = {
-		healthcare = 25
-		unifier = 25
-		entertainer = 25
-		artisan = 25
-		educator = 100
-	}
 
 	country_modifier = {
 		empire_size_pops_mult = -0.10
@@ -2370,7 +2587,7 @@ ethic_pacifist = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_pacifist = no
-			has_faction = prosperity
+			has_faction_with_ethic = ethic_pacifist
 		}
 	}
 	pop_attraction_tag = {
@@ -2474,7 +2691,7 @@ ethic_pacifist = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_pacifist
+				is_pacifist = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -2484,65 +2701,42 @@ ethic_pacifist = {
 	country_attraction = {
 		base = 1
 		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_pacifist
-				has_ethic = ethic_fanatic_pacifist
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_pacifist
-								has_ethic = ethic_pacifist
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
-		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_pacifist = no
 			}
-			has_faction = prosperity
+			has_faction_with_ethic = ethic_pacifist
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_valid_civic = civic_inwards_perfection
 		}
 		modifier = {
-			factor = 0.5
+			add = -0.5
 			has_valid_civic = civic_fanatic_purifiers
 		}
 
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_pacifist
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_pacifist
+		}
+		modifier = {
+			add = 3
+			has_ethic = ethic_absolute_pacifist
 		}
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|pacifist|
+			add = value:ethics_from_overlord|ETHIC|pacifist|
 			desc = FROM_OVERLORD
 		}
 		modifier = {
-			factor = value:pacifist_ethics_from_peace
+			add = value:pacifist_ethics_from_peace
 			is_country_type = default
 			years_of_peace = {
 				value > 20
@@ -2552,7 +2746,17 @@ ethic_pacifist = {
 		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_pacifist }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -2562,7 +2766,7 @@ ethic_pacifist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -2572,25 +2776,38 @@ ethic_pacifist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			has_policy_flag = unrestricted_wars
 		}
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|pacifist|
+			add = value:count_councilors_with_ethic|ETHIC|pacifist|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|pacifist|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 		modifier = {
-			factor = value:pacifist_ethics_from_pacts
+			add = value:pacifist_ethics_from_pacts
 			check_variable_arithmetic = {
 				which = value:pacifist_ethics_from_pacts
-				value != 1
+				value != 0
 			}
 			desc = FROM_EMPIRE_NON_AGGRESSION_PACTS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = pacifist
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = pacifist
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -2611,15 +2828,11 @@ ethic_pacifist = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 1.1
+			add = 0.1
 			has_trait = "trait_weak"
 		}
 		modifier = {
-			factor = 0.5
+			add = -0.5
 			OR = {
 				has_citizenship_rights = yes
 				# can_be_military_leader = yes #
@@ -2638,14 +2851,58 @@ ethic_pacifist = {
 			}
 			desc = FROM_HOSTILE_NEIGHBORS
 		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = pacifist
+				}
+			}
+			desc = FROM_EMPIRE
+		}
+	}
+}
+
+ethic_absolute_spiritualist = {
+	cost = 3
+	category = "spi"
+	category_value = 0
+
+	fanatic_variant = ethic_fanatic_spiritualist
+	regular_variant = ethic_spiritualist
+
+	use_for_pops = no
+
+	tags = {
+		ETHIC_ALLOWS_TEMPLE
+		ETHIC_DISALLOW_AI
+	}
+
+	country_modifier = {
+		country_unity_produces_mult = 0.30
+		edicts_upkeep_mult = -0.30
+		edicts_cost_mult = -0.30
+		planet_bureaucrats_produces_mult = 0.30 # +30% priest output
+		planet_high_priests_produces_mult = 0.30
+		add_attunement_the_composer_of_strands = @ethic_attunement4
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
 	}
 }
 
 ethic_fanatic_spiritualist = {
 	cost = 2
 	category = "spi"
-	category_value = 0
+	category_value = 1
 
+	absolute_variant = ethic_absolute_spiritualist
 	regular_variant = ethic_spiritualist
 
 	use_for_pops = no
@@ -2657,8 +2914,8 @@ ethic_fanatic_spiritualist = {
 
 	country_modifier = {
 		country_unity_produces_mult = 0.20
-		edicts_upkeep_mult= -0.20
-		edicts_cost_mult= -0.20
+		edicts_upkeep_mult = -0.20
+		edicts_cost_mult = -0.20
 		add_attunement_the_composer_of_strands = @ethic_attunement2
 	}
 
@@ -2670,25 +2927,14 @@ ethic_fanatic_spiritualist = {
 ethic_spiritualist = {
 	cost = 1
 	category = "spi"
-	category_value = 1
+	category_value = 2
 
+	absolute_variant = ethic_absolute_spiritualist
 	fanatic_variant = ethic_fanatic_spiritualist
 
 	tags = {
 		ETHIC_ALLOWS_TEMPLE
 		ETHIC_DISALLOW_AI
-	}
-
-	leader_background_job_weight = {
-		high_priest = 25
-		telepath = 25
-		death_chronicler = 25
-		necro_apprentice = 25
-		preacher = 25
-		mortal_initiate = 25
-		haruspex = 25
-		technophant = 25
-		bureaucrat = 25
 	}
 
 	country_modifier = {
@@ -2712,7 +2958,7 @@ ethic_spiritualist = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_spiritualist = no
-			has_faction = traditionalist
+			has_faction_with_ethic = ethic_spiritualist
 		}
 	}
 	pop_attraction_tag = {
@@ -2824,7 +3070,7 @@ ethic_spiritualist = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_spiritualist
+				is_spiritualist = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -2833,36 +3079,19 @@ ethic_spiritualist = {
 	# This = Country
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_spiritualist
-				has_ethic = ethic_fanatic_spiritualist
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_spiritualist
-								has_ethic = ethic_spiritualist
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_spiritualist }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -2872,7 +3101,7 @@ ethic_spiritualist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -2882,15 +3111,15 @@ ethic_spiritualist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_spiritualist = no
 			}
-			has_faction = traditionalist
+			has_faction_with_ethic = ethic_spiritualist
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_federation = yes
 			federation = {
 				has_federation_type = spiritualist_federation
@@ -2898,7 +3127,7 @@ ethic_spiritualist = {
 			desc = FROM_FEDERATION
 		}
 		modifier = {
-			factor = 1.2
+			add = 0.2
 			has_federation = yes
 			federation = {
 				has_federation_type = spiritualist_federation
@@ -2910,26 +3139,30 @@ ethic_spiritualist = {
 			desc = FROM_FEDERATION_LEADER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_spiritualist
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_spiritualist
 		}
 		modifier = {
-			factor = 1.1
+			add = 3
+			has_ethic = ethic_absolute_spiritualist
+		}
+		modifier = {
+			add = 0.1
 			hidden_trigger = { is_country_type = default }
 			has_technology = "tech_psionic_theory"
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			is_country_type = default
 			has_psionic_ascension = yes
 			desc = FROM_PSIONIC_ASCENSION
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			is_country_type = default
 			OR = {
 				has_tradition = tr_psionics_psionic_assimilation
@@ -2938,33 +3171,46 @@ ethic_spiritualist = {
 			desc = FROM_PSIONIC_TRADITIONS
 		}
 		modifier = {
-			factor = 0.75
+			add = -0.25
 			hidden_trigger = { is_country_type = default }
 			has_policy_flag = ai_full_rights
 		}
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|spiritualist|
+			add = value:ethics_from_overlord|ETHIC|spiritualist|
 			desc = FROM_OVERLORD
 		}
 		# Check for any leader on the Council with Faction's Ethic.
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|spiritualist|
+			add = value:count_councilors_with_ethic|ETHIC|spiritualist|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|spiritualist|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		modifier = {
-			factor = value:spiritualist_ethics_from_relations
+			add = value:spiritualist_ethics_from_relations
 			check_variable_arithmetic = {
 				which = value:spiritualist_ethics_from_relations
-				value != 1
+				value != 0
 			}
 			desc = FROM_RELATIONS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = spiritualist
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = spiritualist
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -2985,38 +3231,80 @@ ethic_spiritualist = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 1.1
+			add = 0.1
 			is_latent_psionic_species = yes
 			desc = HAS_LATENT_PSIONIC_TRAIT
 		}
 		modifier = {
-			factor = 1.2
+			add = 0.2
 			is_psionic_species = yes
 			desc = HAS_PSIONIC_TRAIT
 		}
 		modifier = {
-			factor = 0.25
+			add = -0.75
 			is_robot_pop_group = yes
 			owner = { is_individual_machine = no }
 			desc = IS_ROBOTIC
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_cybernetic_creed_trait = yes
 			desc = HAS_CYBERNETIC_CREED_TRAIT
 		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = spiritualist
+				}
+			}
+			desc = FROM_EMPIRE
+		}
+	}
+}
+
+ethic_absolute_materialist = {
+	cost = 3
+	category = "spi"
+	category_value = 6
+
+	fanatic_variant = ethic_fanatic_materialist
+	regular_variant = ethic_materialist
+
+	category_opposite = yes
+
+	use_for_pops = no
+
+	tags = {
+		ETHIC_ALLOWS_ACADEMIC_PRIVILEGE
+		ETHIC_DISALLOW_RESEARCH_RESTRICTION
+		ETHIC_DISALLOW_BAN_AI
+		ETHIC_DISALLOW_BAN_ROBOTS
+	}
+
+	country_modifier = {
+		planet_pops_robotics_upkeep_mult = -0.3
+		all_technology_research_speed = 0.15
+		guaranteed_rare_or_dangerous_tech_add = 1
+		add_attunement_the_instrument_of_desire = @ethic_attunement4
+	}
+
+	random_weight = {
+		base = 0 # Absolute ethics aren't randomized
 	}
 }
 
 ethic_fanatic_materialist = {
 	cost = 2
 	category = "spi"
-	category_value = 4
+	category_value = 5
 
+	absolute_variant = ethic_absolute_materialist
 	regular_variant = ethic_materialist
 
 	category_opposite = yes
@@ -3043,8 +3331,9 @@ ethic_fanatic_materialist = {
 ethic_materialist = {
 	cost = 1
 	category = "spi"
-	category_value = 3
+	category_value = 4
 
+	absolute_variant = ethic_absolute_materialist
 	fanatic_variant = ethic_fanatic_materialist
 
 	category_opposite = yes
@@ -3053,22 +3342,6 @@ ethic_materialist = {
 		ETHIC_ALLOWS_ACADEMIC_PRIVILEGE
 		ETHIC_DISALLOW_BAN_AI
 		ETHIC_DISALLOW_BAN_ROBOTS
-	}
-
-	leader_background_job_weight = {
-		head_researcher = 25
-		merchant = 25
-		physicist = 25
-		biologist = 25
-		engineer = 25
-		chemist = 25
-		translucer = 25
-		gas_refiner = 25
-		roboticist = 25
-		foundry = 25
-		catalytic_technician = 25
-		artificer = 25
-		reassigner = 25
 	}
 
 	country_modifier = {
@@ -3091,7 +3364,7 @@ ethic_materialist = {
 		desc = POP_ATTRACTION_FACTION_POS
 		trigger = {
 			is_materialist = no
-			has_faction = technologist
+			has_faction_with_ethic = ethic_materialist
 		}
 	}
 	pop_attraction_tag = {
@@ -3221,7 +3494,7 @@ ethic_materialist = {
 		trigger = {
 			has_edict = stately_acclaim
 			any_pop_faction = {
-				has_ethic = ethic_materialist
+				is_materialist = yes
 				is_faction_extorted = yes
 			}
 		}
@@ -3239,36 +3512,19 @@ ethic_materialist = {
 	# This = Country
 	country_attraction = {
 		base = 1
-		modifier = {
-			factor = 0
-			NOR = {
-				is_country_type = default
-				has_ethic = ethic_materialist
-				has_ethic = ethic_fanatic_materialist
-				has_ethic = ethic_gestalt_consciousness # No governing ethic
-				check_modifier_value = { # Allow foreign ethics if no governing ethics attraction
-					modifier = pop_government_ethic_attraction
-					value <= -1
-				}
-				AND = {
-					is_country_type = primitive
-					has_country_flag = preftl_societal_enlightenment_pact
-					capital_scope = {
-						has_observation_outpost = yes
-						observation_outpost_owner = {
-							OR = {
-								has_ethic = ethic_fanatic_materialist
-								has_ethic = ethic_materialist
-							}
-						}
-					}
-				}
-			}
-			desc = FROM_EMPIRE
-		}
 		# Effects of indoctrination mission
 		modifier = {
-			factor = 20
+			add = 30
+			is_country_type = primitive
+			has_country_flag = preftl_societal_enlightenment_pact
+			capital_scope = {
+				has_observation_outpost = yes
+				observation_outpost_owner = { has_ethic = ethic_absolute_materialist }
+			}
+			desc = FROM_OBSERVER
+		}
+		modifier = {
+			add = 20
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -3278,7 +3534,7 @@ ethic_materialist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 10
+			add = 10
 			is_country_type = primitive
 			has_country_flag = preftl_societal_enlightenment_pact
 			capital_scope = {
@@ -3288,16 +3544,16 @@ ethic_materialist = {
 			desc = FROM_OBSERVER
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			hidden_trigger = {
 				is_country_type = default
 				is_materialist = no
 			}
-			has_faction = technologist
+			has_faction_with_ethic = ethic_materialist
 		}
 
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_federation = yes
 			federation = {
 				has_federation_type = research_federation
@@ -3305,19 +3561,23 @@ ethic_materialist = {
 			desc = FROM_FEDERATION
 		}
 		modifier = {
-			factor = 2
+			add = 1
 			has_ethic = ethic_materialist
 		}
 		modifier = {
-			factor = 3
+			add = 2
 			has_ethic = ethic_fanatic_materialist
 		}
 		modifier = {
-			factor = 1.25
+			add = 3
+			has_ethic = ethic_absolute_materialist
+		}
+		modifier = {
+			add = 0.25
 			has_origin = origin_mechanists
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			hidden_trigger = {
 				is_country_type = default
 				is_individual_machine = no
@@ -3327,33 +3587,46 @@ ethic_materialist = {
 		modifier = {
 			exists = overlord
 			has_loyalty > 0
-			mult = value:ethics_from_overlord|ETHIC|materialist|
+			add = value:ethics_from_overlord|ETHIC|materialist|
 			desc = FROM_OVERLORD
 		}
 		modifier = {
-			factor = value:count_councilors_with_ethic|ETHIC|materialist|
+			add = value:count_councilors_with_ethic|ETHIC|materialist|
 			check_variable_arithmetic = {
 				which = value:count_councilors_with_ethic|ETHIC|materialist|
-				value != 1
+				value != 0
 			}
 			desc = FROM_COUNCIL
 		}
 
 		#Cyber Creed Research
 		modifier = {
-			factor = 1
+			add = 0
 			is_country_type = default
 			has_country_flag = cybernetic_creed_research
 			desc = FROM_CREED
 		}
 
 		modifier = {
-			factor = value:materialist_ethics_from_relations
+			add = value:materialist_ethics_from_relations
 			check_variable_arithmetic = {
 				which = value:materialist_ethics_from_relations
-				value != 1
+				value != 0
 			}
 			desc = FROM_RELATIONS
+		}
+
+		inline_script = {
+			script = "ethics/ideology_attraction"
+			ETHIC = materialist
+		}
+
+		modifier = {
+			factor = 0
+			blocks_ethic_attraction = {
+				ETHIC = materialist
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 
@@ -3374,21 +3647,17 @@ ethic_materialist = {
 		}
 
 		modifier = {
-			factor = 0
-			has_trait = trait_hive_mind
-		}
-		modifier = {
-			factor = 2.0
+			add = 1
 			is_robot_pop_group = yes
 			owner = { is_individual_machine = no }
 			desc = IS_ROBOTIC
 		}
 		modifier = {
-			factor = 1.5
+			add = 0.5
 			has_trait = "trait_cybernetic"
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			is_robot_pop_group = no
 			from = {
 				any_owned_species = {
@@ -3399,23 +3668,36 @@ ethic_materialist = {
 			desc = FROM_ROBOTS_COLONY
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			has_trait = "trait_natural_engineers"
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			has_trait = "trait_natural_sociologists"
 		}
 		modifier = {
-			factor = 1.25
+			add = 0.25
 			has_trait = "trait_natural_physicists"
+		}
+
+		modifier = {
+			factor = 0
+			has_trait = trait_hive_mind
+		}
+		modifier = {
+			factor = 0
+			owner? = {
+				blocks_ethic_attraction = {
+					ETHIC = materialist
+				}
+			}
+			desc = FROM_EMPIRE
 		}
 	}
 }
 
-
 ethic_gestalt_consciousness = {
-	cost = 4
+	cost = 4 # was 3
 	category = "hive"
 	category_value = 0
 	use_for_pops = yes

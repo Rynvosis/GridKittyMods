@@ -1,7 +1,13 @@
-# Version last updated: 4.4.6
+# Version last updated: 4.6.1
 # Overwrite vanilla ap_synthetic_evolution to remove the is_galvanic_empire block.
 # With civic_galvanic_symbiosis (and corp/hive variants) no longer requiring species_class = INF,
 # the original cascade reason for this restriction is gone.
+# Vanilla declares these at file scope, so they are not visible here
+@ascension_path_anti_synergy_weight = 0.25
+@ascension_path_base_weight = 500
+@ascension_path_mindwardens_present = 0.3
+@ascension_path_synergy_weight = 2
+
 ap_synthetic_evolution = {
 	on_enabled = {
 		custom_tooltip = "synthetic_evolution_tooltip"
@@ -46,7 +52,10 @@ ap_synthetic_evolution = {
 		}
 		custom_tooltip = {
 			fail_text = "requires_ascension_perks_2"
-			num_ascension_perks > 1
+			OR = {
+				num_ascension_perks > 1
+				is_country_type = awakened_fallen_empire
+			}
 		}
 		custom_tooltip = {
 			fail_text = "requires_not_ap_engineered_evolution"

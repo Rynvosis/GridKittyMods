@@ -2,3 +2,5 @@ promoted_individualist = { pop_ethic_individualist_attraction_mult = 1 }
 suppressed_individualist = { pop_ethic_individualist_attraction_mult = -0.75 }
 promoted_collectivist = { pop_ethic_collectivist_attraction_mult = 1 }
 suppressed_collectivist = { pop_ethic_collectivist_attraction_mult = -0.75 }
+destroyed_individualist_faction = { pop_ethic_individualist_attraction_mult = -0.75 }
+destroyed_collectivist_faction = { pop_ethic_collectivist_attraction_mult = -0.75 }

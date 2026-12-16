@@ -1,7 +1,7 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Overwrites: politician
 # Reason: Add Stratocracy swap types (stratocrat + combo variants), soldier tag, and stratocrat modifiers
-# Body synced to vanilla 4.4.5: colony? job scope, sacred_path_elite content, dropped promotion{} and job_weights_modifier
+# Body synced to vanilla 4.6.1: colony? job scope, sacred_path_elite content, dropped promotion{} and job_weights_modifier
 
 politician = {
 	category = ruler
@@ -530,4 +530,84 @@ politician = {
 
 	inline_script = "jobs/automodding_priority_charisma"
 
+	leader_background_class_weight = {
+		official = @leader_background_class_match
+		commander = {
+			base = 0
+			modifier = {
+				add = @leader_background_class_match
+				politician_is_noble = yes
+			}
+		}
+		scientist = {
+			base = 0
+			modifier = {
+				add = @leader_background_class_match
+				OR = {
+					politician_is_noble = yes
+					politician_is_science_director = yes
+				}
+			}
+		}
+	}
+
+	leader_background_ethic_weight = {
+		ethic_spiritualist = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				OR = {
+					politician_is_high_priest = yes
+					politician_is_technophant = yes
+					politician_is_fire_oracle = yes
+					politician_is_blazewright = yes
+					politician_is_radiant_priest = yes
+					politician_is_pyrocrat = yes
+					politician_is_ashbroker = yes
+					politician_is_blazing_harbinger = yes
+					politician_is_superstitious_beliefs_high_priest = yes
+					politician_is_superstitious_beliefs_high_priest_corporate = yes
+					politician_is_sacred_path_elite = yes
+				}
+			}
+		}
+		ethic_authoritarian = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				OR = {
+					politician_is_noble = yes
+					politician_is_planetary_warden = yes
+				}
+			}
+		}
+		ethic_xenophile = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				OR = {
+					politician_is_merchant = yes
+					politician_is_executive = yes
+				}
+			}
+		}
+		ethic_materialist = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				OR = {
+					politician_is_science_director = yes
+					politician_is_augmentation_merchant = yes
+					politician_is_visionary = yes
+				}
+			}
+		}
+		ethic_xenophobe = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				politician_is_planetary_warden = yes
+			}
+		}
+	}
 }

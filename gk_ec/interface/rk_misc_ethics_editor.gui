@@ -1,8 +1,8 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Overrides empire_ethics_and_government_editor from customize_species_editors.gui
-# Body synced to vanilla 4.4.5; ONLY the "ethics" container is changed: a 5-axis wheel
+# Body synced to vanilla 4.6.1; ONLY the "ethics" container is changed: a 5-axis wheel
 # (10 divisions, 36deg spacing) plus the extra ind/col selected icons. Everything else
-# (window panels, nomad toggle, authority + civics columns, buttons) is vanilla 4.4.5.
+# (window panels, nomad toggle, authority + civics columns, buttons) is vanilla 4.6.1.
 
 # GUI @constants are file-scoped, unlike script @constants. Redeclared from
 # vanilla customize_species_editors.gui; without them this file fails to parse.

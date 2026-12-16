@@ -1,4 +1,4 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Overrides:
 # - living_standard_utopian: allow collectivist ethics
 # - living_standard_stratified: allow individualist ethics, block welfare civics
@@ -58,6 +58,7 @@ living_standard_utopian = {
 				has_trait = trait_machine_unit
 			}
 			is_shackled_robot_species_rights = yes
+			is_cruise_passenger = yes
 		}
 	}
 
@@ -215,6 +216,7 @@ living_standard_stratified = {
 				has_trait = trait_machine_unit
 			}
 			is_shackled_robot_species_rights = yes
+			is_cruise_passenger = yes
 		}
 	}
 
@@ -326,6 +328,7 @@ living_standard_normal = {
 
 	potential = {
 		exists = from
+		NOT = { has_resource_slavery_type = yes }
 		from = {
 			is_gestalt = no
 			NOR = {
@@ -342,6 +345,7 @@ living_standard_normal = {
 				has_trait = trait_machine_unit
 			}
 			is_shackled_robot_species_rights = yes
+			is_cruise_passenger = yes
 		}
 	}
 
@@ -458,6 +462,7 @@ living_standard_academic_privilege = {
 				has_trait = trait_machine_unit
 			}
 			is_shackled_robot_species_rights = yes
+			is_cruise_passenger = yes
 		}
 	}
 

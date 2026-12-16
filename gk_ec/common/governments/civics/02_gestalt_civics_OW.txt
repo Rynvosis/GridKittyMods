@@ -1,4 +1,4 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Overwrite vanilla Hive Ascetic with Ascetic suite version
 civic_hive_ascetic = {
 	potential = { authority = { value = auth_hive_mind } }
@@ -10,6 +10,7 @@ civic_hive_ascetic = {
 		councilor_gestalt_growth_exp_gain = @gestalt_civic_node_xp_rate
 		pop_amenities_usage_no_happiness_mult = -0.15
 		pop_environment_tolerance = 0.05
+		add_attunement_the_composer_of_strands = @civic_attunement1
 		planet_jobs_produces_mult = -0.05
 	}
 	swap_type = {

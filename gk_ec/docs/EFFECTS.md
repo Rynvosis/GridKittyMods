@@ -12,6 +12,7 @@ Changed vs vanilla: removed Worker Bonus Workforce and Leader Lifespan, added En
 
 | Ethic | Modifiers |
 |---|---|
+| **Absolute Authoritarian** | Influence +1.5, Enforcer Jobs Bonus Workforce +30%, Slave Bonus Workforce +15%, allows Crushing living standard |
 | **Fanatic Authoritarian** | Influence +1, Enforcer Jobs Bonus Workforce +20%, Slave Bonus Workforce +10% |
 | **Authoritarian** | Influence +0.5, Enforcer Jobs Bonus Workforce +10%, Slave Bonus Workforce +5% |
 
@@ -28,10 +29,14 @@ Unchanged from vanilla.
 
 | Ethic | Modifiers |
 |---|---|
+| **Absolute Individualist** | Ruler Bonus Workforce +30%, Trade Fee -15%, +1 Trade per 100 Civilians |
 | **Fanatic Individualist** | Ruler Bonus Workforce +20%, Trade Fee -10% |
 | **Individualist** | Ruler Bonus Workforce +10%, Trade Fee -5% |
 
+The Absolute tier is defined but not playable, and nothing grants it yet.
+
 - Allows Stratified Economy (living standard override)
+- Opinion: Collectivist empires -10 (regular/regular), -20 (one side fanatic), -40 (both fanatic); fellow Individualist empires +10, or +25 when both are fanatic
 - **Faction** (`gk_ec_individualist`): Wants free trade, mercantile stance, commercial pacts, private enterprise, civilian economy. Opposes welfare, cooperativism, shared burden.
 - Promoted/Suppressed: attraction +100% / -75%
 
@@ -39,10 +44,14 @@ Unchanged from vanilla.
 
 | Ethic | Modifiers |
 |---|---|
+| **Absolute Collectivist** | Amenities Usage -15%, Housing Usage -15%, Worker Bonus Workforce +30%, Civilian Bonus Workforce +15% |
 | **Fanatic Collectivist** | Amenities Usage -10%, Housing Usage -10%, Worker Bonus Workforce +20% |
 | **Collectivist** | Amenities Usage -5%, Housing Usage -5%, Worker Bonus Workforce +10% |
 
+The Absolute tier is defined but not playable, and nothing grants it yet.
+
 - Allows Utopian Abundance (living standard override)
+- Opinion: Individualist empires -10 (regular/regular), -20 (one side fanatic), -40 (both fanatic); fellow Collectivist empires +10, or +25 when both are fanatic
 - **Faction** (`gk_ec_collectivist`): Wants social welfare, worker ownership, cooperative stance, nutritional plenitude. Opposes stratification, private monopolies, mercantilism, trade leagues.
 - Promoted/Suppressed: attraction +100% / -75%
 

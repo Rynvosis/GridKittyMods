@@ -146,6 +146,9 @@ GK_AUTO_RAID_VERB_RESCUED:0 "rescued"
 GK_ICON_ENERGY:0 "£energy£"
 GK_ICON_FOOD:0 "£food£"
 
+ # Nihilistic Acquisition effect tooltip. Mod-owned key, so another mod's allow_raiding text cannot replace it.
+ gk_allow_raiding_nihilistic:0 "$allow_raiding_base$\nPops can only be taken in a raiding war, total war, from authorized targets, or from §Ypre-FTL§! civilizations, within the usual ['concept_gk_pop_raiding'] limits"
+
  # Pop Concepts
 concept_gk_pop_raiding:0 "Pop Raiding"
 concept_gk_pop_raiding_desc:0 "During §Y$war_goal_wg_plunder$§!, §Y$war_goal_wg_gk_emancipation$§!, and §Y$war_goal_wg_gk_reaping$§! wars, our forces capture enemy pops through §Ybombardment§! and §Yinvasion§!.\n\nSmall raids are cheap. Stripping a civilization of its people takes considerable £influence£ §YInfluence§!. §YReaping§! removes all restraint and denies the enemy any chance to surrender."
@@ -168,6 +171,7 @@ concept_gk_pop_raiding_desc:0 "During §Y$war_goal_wg_plunder$§!, §Y$war_goal_
  MESSAGE_GK_OUR_POPS_RAIDED_INVASION:0 "$FROM|Y$ seized §Y$POPS$§! pops from $PLANET|Y$. They can continue to take our people while they hold the planet.\n"
 
  MESSAGE_GK_POP_RAIDED_OCCUPATION:0 "Pops seized from $PLANET|Y$ under occupation.\n"
+ MESSAGE_GK_DEPOP_HELD:0 "$PLANET|Y$ is ready to be depopulated. Embark our armies to finish the raid.\n"
  MESSAGE_GK_OUR_POPS_RAIDED_OCCUPATION:0 "Pops seized from $PLANET|Y$ by $FROM|Y$ under their occupation.\n"
 
  MESSAGE_GK_POP_RAIDED_ALLY_INVASION:0 "$ALLY|Y$ seized §Y$POPS$§! pops from $PLANET|Y$ in our name.\n"

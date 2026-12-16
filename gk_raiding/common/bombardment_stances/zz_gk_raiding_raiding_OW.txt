@@ -1,4 +1,4 @@
-# Version last updated: 4.4.3
+# Version last updated: 4.6.1
 raiding = {
 	trigger = {
 		OR = {
@@ -17,6 +17,9 @@ raiding = {
 						has_origin = origin_khan_successor
 					}
 				}
+			}
+			leader? = {
+				has_trait = leader_trait_abduction_protocol
 			}
 
 			gk_can_use_raiding_bombardment = yes

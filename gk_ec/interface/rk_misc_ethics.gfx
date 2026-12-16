@@ -20,6 +20,39 @@ spriteTypes = {
 		texturefile = "gfx/interface/icons/ethics/ethic_fanatic_collectivist.dds"
 	}
 
+	# Absolute stubs reuse the fanatic icons
+	spriteType = {
+		name = "GFX_ethics_absolute_individualist"
+		texturefile = "gfx/interface/icons/ethics/ethic_fanatic_individualist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ethics_absolute_collectivist"
+		texturefile = "gfx/interface/icons/ethics/ethic_fanatic_collectivist.dds"
+	}
+
+	# Text icons (reuse ethic icons)
+	spriteType = {
+		name = "GFX_text_individualist"
+		texturefile = "gfx/interface/icons/ethics/ethic_individualist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_text_collectivist"
+		texturefile = "gfx/interface/icons/ethics/ethic_collectivist.dds"
+	}
+
+	# Ethic rise notification icons (reuse ethic icons)
+	spriteType = {
+		name = "GFX_message_ethic_individualist"
+		texturefile = "gfx/interface/icons/ethics/ethic_individualist.dds"
+	}
+
+	spriteType = {
+		name = "GFX_message_ethic_collectivist"
+		texturefile = "gfx/interface/icons/ethics/ethic_collectivist.dds"
+	}
+
 	# Faction icons (reuse ethic icons)
 	spriteType = {
 		name = "GFX_faction_icon_gk_ec_individualist"

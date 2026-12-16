@@ -1,0 +1,277 @@
+# Version last updated: 4.6.1
+# Full overwrite of the vanilla file. Only the Stratification demand changes: Paternalism fulfills it
+
+###########################
+# Totalitarian Demands
+###########################
+
+# Global (ruler and councilor ethic, stately acclaim edict)
+inline_script = {
+	script = pop_faction_types/demands/global
+	ETHIC = ethic_authoritarian
+	ETHIC_OPPOSED = ethic_egalitarian
+}
+
+# Faction Outraged (by a GalCom Resolution)
+inline_script = {
+	script = pop_faction_types/demands/outraged
+	FLAG = galcom_resolution_passed_anti_totalitarian
+}
+# Faction Pleased (by a GalCom Resolution)
+inline_script = {
+	script = pop_faction_types/demands/pleased
+	FLAG = galcom_resolution_passed_pro_totalitarian
+}
+
+# High authority
+demand = {
+	title = "TOTALITARIAN_AUTOCRACY"
+	unfulfilled_title = "TOTALITARIAN_NO_AUTOCRACY"
+	desc = "TOTALITARIAN_AUTOCRACY_DESC"
+
+	fulfilled_effect = 10
+	unfulfilled_effect = -0.001
+
+	potential = {
+		owner? = {
+			is_democratic_authority = no
+		}
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				is_imperial_authority = yes
+				is_dictatorial_authority = yes
+			}
+		}
+	}
+}
+# No low authority
+demand = {
+	title = "TOTALITARIAN_DEMOCRACY"
+	unfulfilled_title = "TOTALITARIAN_NO_DEMOCRACY"
+	desc = "TOTALITARIAN_DEMOCRACY_DESC"
+
+	unfulfilled_effect = -25
+	fulfilled_effect = 0.001
+
+	potential = {
+		owner? = {
+			NOR = {
+				is_imperial_authority = yes
+				is_dictatorial_authority = yes
+			}
+		}
+	}
+
+	trigger = {
+		owner = {
+			is_democratic_authority = no
+		}
+	}
+}
+
+# Privileged or enslaved pops
+demand = {
+	title = "TOTALITARIAN_STRATIFICATION"
+	unfulfilled_title = "TOTALITARIAN_NO_STRATIFICATION"
+	desc = "TOTALITARIAN_STRATIFICATION_DESC"
+
+	fulfilled_effect = 10
+	unfulfilled_effect = -20
+
+	potential = {
+		exists = owner
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				NOT = {
+					any_owned_species = {
+						NOR = {
+							has_living_standard = { type = living_standard_dystopian_society country = prev }
+							has_living_standard = { type = living_standard_stratified country = prev }
+							has_living_standard = { type = living_standard_academic_privilege country = prev }
+						}
+					}
+				}
+				any_owned_species = {
+					OR = {
+						has_citizenship_type = { type = citizenship_slavery country = prev }
+						has_citizenship_type = { type = citizenship_purge country = prev }
+						has_citizenship_type = { type = citizenship_robot_servitude country = prev }
+					}
+				}
+				has_civic = civic_slaver_guilds
+				has_valid_civic = civic_gk_ec_paternalism # GK EC: the golden cage counts as control, not coddling
+			}
+		}
+	}
+}
+
+# Elitist leader enhancements
+demand = {
+	title = "TOTALITARIAN_ELITISM"
+	unfulfilled_title = "TOTALITARIAN_NO_ELITISM"
+	desc = "TOTALITARIAN_ELITISM_DESC"
+
+	fulfilled_effect = 5
+	unfulfilled_effect = -5
+
+	potential = {
+		owner? = {
+			OR = {
+				has_technology = tech_selected_lineages
+				has_technology = tech_capacity_boosters
+			}
+		}
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				has_policy_flag = leader_enhancement_selected_lineages
+				has_policy_flag = leader_enhancement_capacity_boosters
+			}
+		}
+	}
+}
+
+# Have a subject
+demand = {
+	title = "TOTALITARIAN_EXTRANATIONAL_AUTHORITY"
+	unfulfilled_title = "TOTALITARIAN_NO_EXTRANATIONAL_AUTHORITY"
+	desc = "TOTALITARIAN_EXTRANATIONAL_AUTHORITY_DESC"
+
+	fulfilled_effect = 10
+	unfulfilled_effect = -0.001
+
+	potential = {
+		owner? = {
+			num_communications > 2
+		}
+	}
+
+	trigger = {
+		owner = {
+			is_overlord = yes
+		}
+	}
+}
+
+# No overlord
+demand = {
+	title = "TOTALITARIAN_UNDERLING"
+	unfulfilled_title = "TOTALITARIAN_NOT_UNDERLING"
+	desc = "TOTALITARIAN_UNDERLING_DESC"
+
+	unfulfilled_effect = -10
+	fulfilled_effect = 0.001
+
+	potential = {
+		owner? = {
+			is_subject = yes
+		}
+	}
+
+	trigger = {
+		owner = {
+			is_subject = no
+		}
+	}
+}
+
+# No benevolent subjugation
+demand = {
+	title = "TOTALITARIAN_BENEVOLENT_SUBJUGATION_POLICY"
+	unfulfilled_title = "TOTALITARIAN_NO_BENEVOLENT_SUBJUGATION_POLICY"
+	desc = "TOTALITARIAN_BENEVOLENT_SUBJUGATION_POLICY_DESC"
+
+	unfulfilled_effect = -10
+	fulfilled_effect = 0.001
+
+	potential = {
+		owner? = {
+			is_subject = no
+			has_policy_flag = benevolent_terms
+		}
+	}
+
+	trigger = {
+		owner = {
+			NOT = { has_policy_flag = benevolent_terms }
+		}
+	}
+}
+# Oppressive subjugation
+demand = {
+	title = "TOTALITARIAN_OPPRESSIVE_SUBJUGATION_POLICY"
+	unfulfilled_title = "TOTALITARIAN_ADOPT_OPPRESSIVE_SUBJUGATION_POLICY"
+	desc = "TOTALITARIAN_OPPRESSIVE_SUBJUGATION_POLICY_DESC"
+
+	fulfilled_effect = 10
+	unfulfilled_effect = -0.001
+
+	potential = {
+		owner? = {
+			is_subject = no
+			NOT = { has_policy_flag = benevolent_terms }
+		}
+	}
+
+	trigger = {
+		owner = {
+			has_policy_flag = oppressive_terms
+		}
+	}
+}
+
+# Hegemony federation
+demand = {
+	title = TOTALITARIAN_FEDERATION
+	unfulfilled_title = TOTALITARIAN_FEDERATION_NOT_HEGEMONY
+	desc = TOTALITARIAN_FEDERATION_DESC
+
+	fulfilled_effect = 5
+	unfulfilled_effect = -0.001
+
+	potential = {
+		exists = owner.federation
+		has_federations_dlc = yes
+	}
+
+	trigger = {
+		owner.federation = { has_federation_type = hegemony_federation }
+	}
+}
+
+# Unplugged: Status Quo
+demand = {
+	title = TOTALITARIAN_UNPLUGGED_STATUS_QUO
+	unfulfilled_title = TOTALITARIAN_UNPLUGGED_NOT_STATUS_QUO
+	desc = TOTALITARIAN_UNPLUGGED_STATUS_QUO_DESC
+
+	unfulfilled_effect = -20
+	fulfilled_effect = 0.001
+
+	potential = {
+		owner? = {
+			has_origin = origin_unplugged
+			any_situation = {
+				is_situation_type = situation_unplugged_identity
+			}
+		}
+	}
+
+	trigger = {
+		owner = {
+			any_situation = {
+				is_situation_type = situation_unplugged_identity
+				current_stage = unplugged_identity_stage_2
+				current_situation_approach = situation_unplugged_identity_discourage_change
+			}
+		}
+	}
+}

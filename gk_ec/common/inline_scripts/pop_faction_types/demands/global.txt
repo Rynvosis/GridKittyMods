@@ -1,9 +1,9 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Full overwrite of the vanilla file. Two changes only, resync the rest each patch:
 #   - ruler ethic switch knows Collectivist and Individualist, so a ruler of a GK EC ethic
 #     is not read as diverging from the empire
-#   - Represented on Council malus softened from -20 to -15, since a fourth ethic means a
-#     fourth faction competing for three councilor seats
+#   - Represented on Council malus softened, since a fourth ethic means a fourth faction
+#     competing for three councilor seats
 
 #### COUNCIL and RULER position demands ####
 
@@ -89,7 +89,7 @@ demand = {
 	desc = faction_demand_REPRESENTED_ON_COUNCIL_desc
 
 	fulfilled_effect = 5
-	unfulfilled_effect = -15
+	unfulfilled_effect = -15 # was -20
 
 	potential = {
 		exists = owner

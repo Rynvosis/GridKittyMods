@@ -1,4 +1,4 @@
-# Version last updated: 4.5.2
+# Version last updated: 4.6.1
 # Overwrite vanilla Galvanic Symbiosis civics to drop the INF (Infernal) species_class restriction.
 
 civic_galvanic_symbiosis = {

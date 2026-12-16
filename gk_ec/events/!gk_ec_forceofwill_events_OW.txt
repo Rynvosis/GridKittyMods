@@ -1,0 +1,35 @@
+# Version last updated: 4.6.1
+# Overwrites: forceofwill.60
+# Reason: Add Individualist and Collectivist ethic rise notifications
+
+namespace = forceofwill
+
+carrier_event = {
+	id = forceofwill.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	pre_triggers = {
+		has_owner = yes
+		is_ai = no
+		has_ground_combat = no
+		is_occupied_flag = no
+	}
+
+	trigger = {
+		exists = owner
+	}
+
+	immediate = {
+		check_colony_ethic_shift_message = { ETHIC = authoritarian }
+		check_colony_ethic_shift_message = { ETHIC = egalitarian }
+		check_colony_ethic_shift_message = { ETHIC = pacifist }
+		check_colony_ethic_shift_message = { ETHIC = militarist }
+		check_colony_ethic_shift_message = { ETHIC = spiritualist }
+		check_colony_ethic_shift_message = { ETHIC = materialist }
+		check_colony_ethic_shift_message = { ETHIC = xenophile }
+		check_colony_ethic_shift_message = { ETHIC = xenophobe }
+		check_colony_ethic_shift_message = { ETHIC = individualist } # GK EC
+		check_colony_ethic_shift_message = { ETHIC = collectivist } # GK EC
+	}
+}

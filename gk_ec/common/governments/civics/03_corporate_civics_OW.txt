@@ -1,4 +1,4 @@
-# Version last updated: 4.4.6
+# Version last updated: 4.6.1
 # Overwrites: civic_augmentation_bazaars
 # Reason: Open the civic to Individualist regular empires, exclude Merchant Guilds, and swap
 #         the effects tooltip for non-corporates (no branch office holding, no Executives)
@@ -61,5 +61,74 @@ civic_augmentation_bazaars = {
 	swap_type = {
 		trigger = { NOT = { has_authority = auth_corporate } }
 		description = "civic_tooltip_gk_ec_augmentation_bazaars_noncorp_effects"
+	}
+}
+
+# Version last updated: 4.6.1
+# Overwrites: civic_corporate_crowdsourcing
+# Reason: Count Fanatic Individualist and Fanatic Collectivist as fanatic ethics
+
+civic_corporate_crowdsourcing = {
+	playable = { has_biogenesis_dlc = yes }
+	ai_playable = { has_biogenesis_dlc = yes }
+	description = "civic_corporate_crowdsourcing_effects"
+	negative_description = civic_crowdsourcing_negative_effects
+	potential = {
+		ethics = {
+			NOT = {
+				value = ethic_gestalt_consciousness
+			}
+		}
+		OR = {
+			authority = { value = auth_corporate }
+			civics = { value = civic_galactic_sovereign_megacorp }
+		}
+	}
+	possible = {
+		ethics = {
+			NOR = {
+				text = civic_tooltip_not_fanatic
+				value = ethic_fanatic_xenophobe
+				value = ethic_fanatic_xenophile
+				value = ethic_fanatic_authoritarian
+				value = ethic_fanatic_militarist
+				value = ethic_fanatic_pacifist
+				value = ethic_fanatic_spiritualist
+				value = ethic_fanatic_materialist
+				value = ethic_fanatic_egalitarian
+				value = ethic_fanatic_individualist # GK EC
+				value = ethic_fanatic_collectivist # GK EC
+				value = ethic_absolute_xenophobe
+				value = ethic_absolute_xenophile
+				value = ethic_absolute_authoritarian
+				value = ethic_absolute_militarist
+				value = ethic_absolute_pacifist
+				value = ethic_absolute_spiritualist
+				value = ethic_absolute_materialist
+				value = ethic_absolute_egalitarian
+			}
+		}
+		civics = {
+			NOR = {
+				value = civic_crowdsourcing
+				value = civic_parliamentary_system
+				value = civic_media_conglomerate
+				value = civic_secret_societies
+				value = civic_secret_societies_corporate
+			}
+		}
+	}
+	alternate_civic_version = civic_crowdsourcing
+
+	modifier = {
+		add_attunement_the_cradle_of_souls = @civic_attunement1
+	}
+	hide_modifiers = yes
+
+	random_weight = {
+		base = @civic_rare_random_weight
+	}
+	ai_weight = {
+		base = @civic_rare_random_weight
 	}
 }

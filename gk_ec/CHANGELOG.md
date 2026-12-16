@@ -1,3 +1,13 @@
+Updated for Stellaris 4.6.1
+Vanilla's Absolute ethics are available again, and ethic attraction follows the 4.6 additive rules for every ethic, including Collectivist and Individualist
+Collectivist and Individualist factions now use the 4.6 faction scripts, restoring their output, embrace, suppress and extort actions
+The softened Represented on Council penalty and the Collectivist and Individualist ruler check apply to every faction again
+Stratocracy, Architects of Destruction and Paternalism accept the matching Absolute ethic
+Absolute Authoritarian now gives Enforcer and Slave workforce (+30% / +15%) instead of Worker workforce, matching the lower tiers
+Individualist and Collectivist now count in vanilla's ethic checks: opposing and alternative ethics, faction and leader ethic matching, opinions of other empires, the ideology casus belli, and ethic rise notifications
+Crowdsourcing (standard and corporate) now treats Fanatic Individualist and Fanatic Collectivist as fanatic ethics
+Hive Ascetic gives its vanilla Composer of Strands attunement again
+Resynced the capital building, politician, living standard, Synthetic Evolution, Scorched Earth, Mimetic Strike Force, story event and MegaCorp prescripted empire overwrites to 4.6.1
 Merged GridKitty's Civics and Origins into this mod; that mod is retired
 Galvanic Symbiosis is open to any species with the Infernals DLC, not only Infernals, in the standard, hive and corporate variants
 Scorched Earth accepts any empire with a Volcanic homeworld rather than only Infernal species, and the hive variant can now pick a Volcanic homeworld

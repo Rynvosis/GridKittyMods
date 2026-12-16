@@ -4,6 +4,10 @@
   ethic_fanatic_individualist:0 "Fanatic Individualist"
   ethic_collectivist:0 "Collectivist"
   ethic_fanatic_collectivist:0 "Fanatic Collectivist"
+  ethic_absolute_individualist:0 "Absolute Individualist"
+  ethic_absolute_individualist_desc:0 "§LThe individual is the only sovereign. Every citizen is an enterprise, every exchange a free choice, and no authority may claim what one person has earned.§!\n"
+  ethic_absolute_collectivist:0 "Absolute Collectivist"
+  ethic_absolute_collectivist_desc:0 "§LThere is no self apart from the whole. All labor serves the common good, all goods are held in common, and no hand is left idle.§!\n"
   ethic_individualist_desc:0 "§LThis society prizes private ownership, personal initiative, and competitive enterprise. Individuals are free to pursue success, and economic coordination emerges from voluntary exchange rather than collective control.§!\n"
   ethic_fanatic_individualist_desc:0 "§LPersonal sovereignty and private enterprise stand above all. Collective claims are subordinated to individual rights, and economic life is driven by unfettered initiative.§!\n"
   ethic_collectivist_desc:0 "§LThis society favors shared ownership and cooperative production. Economic life is organized to serve the common good rather than private accumulation.§!\n"
@@ -18,6 +22,24 @@
   empire_is_collectivist:0 "Empire is §YCollectivist§!"
   empire_not_fanatic_collectivist:0 "Empire is not §YFanatic Collectivist§!"
   empire_is_fanatic_collectivist:0 "Empire is §YFanatic Collectivist§!"
+
+  # Text icons
+  INDIVIDUALIST_ICON:0 "£individualist£"
+  COLLECTIVIST_ICON:0 "£collectivist£"
+
+  # Opinion modifiers
+  triggered_opinion_of_individualist:0 "Individualist Profiteers"
+  triggered_opinion_of_individualist_pos:0 "Enterprising Individualists"
+  triggered_opinion_of_collectivist:0 "Collectivist Mob"
+  triggered_opinion_of_collectivist_pos:0 "Fellow Collectivists"
+
+  # Ethic rise notifications
+  MESSAGE_ETHIC_RISE_individualist_TITLE:0 "Rise of Individualism"
+  MESSAGE_ETHIC_RISE_individualist_DESC:0 "Reports suggest that Individualism is gaining traction on $PLANET|Y$"
+  MESSAGE_ETHIC_RISE_HIGHER_individualist_DESC:0 "Reports suggest that Individualism is now strongly implanted on $PLANET|Y$"
+  MESSAGE_ETHIC_RISE_collectivist_TITLE:0 "Rise of Collectivism"
+  MESSAGE_ETHIC_RISE_collectivist_DESC:0 "Reports suggest that Collectivism is gaining traction on $PLANET|Y$"
+  MESSAGE_ETHIC_RISE_HIGHER_collectivist_DESC:0 "Reports suggest that Collectivism is now strongly implanted on $PLANET|Y$"
 
   # Modifier localization
   mod_pop_ethic_individualist_attraction_mult:0 "Individualist Ethics Attraction"
@@ -55,6 +77,14 @@
   promoted_collectivist_desc:0 "The §HCollectivist§! Ethic is being promoted by the government."
   suppressed_collectivist:0 "Collectivism Suppressed"
   suppressed_collectivist_desc:0 "The §HCollectivist§! Ethic is being suppressed by the government."
+  destroyed_individualist_faction:0 "$ethic_individualist$ Faction Disbanded"
+  destroyed_individualist_faction_desc:0 "Our suppression of an $ethic_individualist$ $destroyed_faction_desc_common$"
+  civic_tooltip_not_fan_individualist:0 "Is not §YFanatic Individualist§!"
+  tooltip_not_abs_individualist:0 "Is not §Y$ethic_absolute_individualist$§!"
+  destroyed_collectivist_faction:0 "$ethic_collectivist$ Faction Disbanded"
+  destroyed_collectivist_faction_desc:0 "Our suppression of a $ethic_collectivist$ $destroyed_faction_desc_common$"
+  civic_tooltip_not_fan_collectivist:0 "Is not §YFanatic Collectivist§!"
+  tooltip_not_abs_collectivist:0 "Is not §Y$ethic_absolute_collectivist$§!"
 
   ## Individualist Faction — Demands ##
 
@@ -125,5 +155,6 @@
   GK_EC_COLLECTIVIST_NO_TRADE_FEDERATION_DESC:0 "§YTrade Leagues§! entrench capitalist interests at the interstellar level. We should seek more equitable forms of cooperation."
 
   # Custom ethic modifier tooltips
+  GK_EC_AUTH_TT_ABSOLUTE:0 "$MOD_COUNTRY_INFLUENCE_GAIN_ADD$: §G+1.50§!$TABBED_NEW_LINE$$BONUS_WORKFORCE_FOR$ ['concept_planet_enforcers']: §G+30%§!$TABBED_NEW_LINE$$BONUS_WORKFORCE_FOR$ $pop_cat_slave_plural$: §G+15%§!"
   GK_EC_AUTH_TT_FANATIC:0 "$MOD_COUNTRY_INFLUENCE_GAIN_ADD$: §G+1§!$TABBED_NEW_LINE$$BONUS_WORKFORCE_FOR$ ['concept_planet_enforcers']: §G+20%§!$TABBED_NEW_LINE$$BONUS_WORKFORCE_FOR$ $pop_cat_slave_plural$: §G+10%§!"
   GK_EC_AUTH_TT_REGULAR:0 "$MOD_COUNTRY_INFLUENCE_GAIN_ADD$: §G+0.50§!$TABBED_NEW_LINE$$BONUS_WORKFORCE_FOR$ ['concept_planet_enforcers']: §G+10%§!$TABBED_NEW_LINE$$BONUS_WORKFORCE_FOR$ $pop_cat_slave_plural$: §G+5%§!"

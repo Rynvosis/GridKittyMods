@@ -1,0 +1,119 @@
+# Version last updated: 4.6.1
+# Individualist and Collectivist opinions. Values copied from vanilla Authoritarian and Egalitarian;
+# vanilla has no triggered_opinion_of_authoritarian_pos, so both _pos use the Egalitarian values.
+
+triggered_opinion_of_individualist = {
+	trigger = {
+		from = { is_individualist = yes }
+	}
+	opinion = {
+		base = 0
+		modifier = {
+			add = -10
+			has_ethic = "ethic_collectivist"
+			FROM = { has_ethic = "ethic_individualist" }
+		}
+		modifier = {
+			add = -20
+			has_ethic = "ethic_collectivist"
+			FROM = { has_ethic = "ethic_fanatic_individualist" }
+		}
+		modifier = {
+			add = -20
+			has_ethic = "ethic_fanatic_collectivist"
+			FROM = { has_ethic = "ethic_individualist" }
+		}
+		modifier = {
+			add = -40
+			has_ethic = "ethic_fanatic_collectivist"
+			FROM = { has_ethic = "ethic_fanatic_individualist" }
+		}
+	}
+}
+
+triggered_opinion_of_collectivist = {
+	trigger = {
+		from = { is_collectivist = yes }
+	}
+	opinion = {
+		base = 0
+		modifier = {
+			add = -10
+			has_ethic = "ethic_individualist"
+			FROM = { has_ethic = "ethic_collectivist" }
+		}
+		modifier = {
+			add = -20
+			has_ethic = "ethic_individualist"
+			FROM = { has_ethic = "ethic_fanatic_collectivist" }
+		}
+		modifier = {
+			add = -20
+			has_ethic = "ethic_fanatic_individualist"
+			FROM = { has_ethic = "ethic_collectivist" }
+		}
+		modifier = {
+			add = -40
+			has_ethic = "ethic_fanatic_individualist"
+			FROM = { has_ethic = "ethic_fanatic_collectivist" }
+		}
+	}
+}
+
+triggered_opinion_of_individualist_pos = {
+	trigger = {
+		from = { is_individualist = yes }
+	}
+	opinion = {
+		base = 0
+		modifier = {
+			add = 25
+			has_ethic = "ethic_fanatic_individualist"
+			FROM = { has_ethic = "ethic_fanatic_individualist" }
+		}
+		modifier = {
+			add = 10
+			has_ethic = "ethic_fanatic_individualist"
+			FROM = { has_ethic = "ethic_individualist" }
+		}
+		modifier = {
+			add = 10
+			has_ethic = "ethic_individualist"
+			FROM = { has_ethic = "ethic_fanatic_individualist" }
+		}
+		modifier = {
+			add = 10
+			has_ethic = "ethic_individualist"
+			FROM = { has_ethic = "ethic_individualist" }
+		}
+	}
+}
+
+triggered_opinion_of_collectivist_pos = {
+	trigger = {
+		from = { is_collectivist = yes }
+	}
+	opinion = {
+		base = 0
+		modifier = {
+			add = 25
+			has_ethic = "ethic_fanatic_collectivist"
+			FROM = { has_ethic = "ethic_fanatic_collectivist" }
+		}
+		modifier = {
+			add = 10
+			has_ethic = "ethic_fanatic_collectivist"
+			FROM = { has_ethic = "ethic_collectivist" }
+		}
+		modifier = {
+			add = 10
+			has_ethic = "ethic_collectivist"
+			FROM = { has_ethic = "ethic_fanatic_collectivist" }
+		}
+		modifier = {
+			add = 10
+			has_ethic = "ethic_collectivist"
+			FROM = { has_ethic = "ethic_collectivist" }
+		}
+	}
+}

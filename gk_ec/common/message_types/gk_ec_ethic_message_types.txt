@@ -1,0 +1,11 @@
+# Version last updated: 4.6.1
+
+inline_script = {
+	script = ethic_rise_message
+	ETHIC = individualist
+}
+
+inline_script = {
+	script = ethic_rise_message
+	ETHIC = collectivist
+}

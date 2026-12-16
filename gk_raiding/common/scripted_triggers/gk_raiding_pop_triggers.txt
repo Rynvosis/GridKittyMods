@@ -131,7 +131,8 @@ gk_can_use_reaping_cb = {
 # War-type specific "war with" triggers
 # This = country scope (defender/raidee)
 # Root = country scope (attacker/raider)
-# Requires event_target:gk_raidee = raidee/defender country
+# Compares against This (prevprevprev from inside the war's attacker/defender), not
+# event_target:gk_raidee, because should_abduct_pop_group calls these with no event targets set.
 gk_has_standard_raiding_war_with = {
 	root = {
 		any_war = {
@@ -139,12 +140,12 @@ gk_has_standard_raiding_war_with = {
 				AND = {
 					is_war_participant = { who = prev side = attackers }
 					using_war_goal = { type = wg_plunder owner = attacker }
-					defender = { is_same_value = event_target:gk_raidee }
+					defender = { is_same_value = prevprevprev }
 				}
 				AND = {
 					is_war_participant = { who = prev side = defenders }
 					using_war_goal = { type = wg_plunder owner = defender }
-					attacker = { is_same_value = event_target:gk_raidee }
+					attacker = { is_same_value = prevprevprev }
 				}
 			}
 		}
@@ -158,12 +159,12 @@ gk_has_emancipation_war_with = {
 				AND = {
 					is_war_participant = { who = prev side = attackers }
 					using_war_goal = { type = wg_gk_emancipation owner = attacker }
-					defender = { is_same_value = event_target:gk_raidee }
+					defender = { is_same_value = prevprevprev }
 				}
 				AND = {
 					is_war_participant = { who = prev side = defenders }
 					using_war_goal = { type = wg_gk_emancipation owner = defender }
-					attacker = { is_same_value = event_target:gk_raidee }
+					attacker = { is_same_value = prevprevprev }
 				}
 			}
 		}
@@ -177,12 +178,12 @@ gk_has_reaping_war_with = {
 				AND = {
 					is_war_participant = { who = prev side = attackers }
 					using_war_goal = { type = wg_gk_reaping owner = attacker }
-					defender = { is_same_value = event_target:gk_raidee }
+					defender = { is_same_value = prevprevprev }
 				}
 				AND = {
 					is_war_participant = { who = prev side = defenders }
 					using_war_goal = { type = wg_gk_reaping owner = defender }
-					attacker = { is_same_value = event_target:gk_raidee }
+					attacker = { is_same_value = prevprevprev }
 				}
 			}
 		}

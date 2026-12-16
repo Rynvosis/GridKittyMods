@@ -17,6 +17,7 @@ civic_gk_ec_destructive_engineering = {
 				text = civic_tooltip_militarist
 				value = ethic_militarist
 				value = ethic_fanatic_militarist
+				value = ethic_absolute_militarist
 			}
 		}
 	}
@@ -60,6 +61,7 @@ civic_gk_ec_destructive_engineering_megacorp = {
 				text = civic_tooltip_militarist
 				value = ethic_militarist
 				value = ethic_fanatic_militarist
+				value = ethic_absolute_militarist
 			}
 		}
 	}

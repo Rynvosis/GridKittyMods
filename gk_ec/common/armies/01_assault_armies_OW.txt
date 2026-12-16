@@ -1,4 +1,4 @@
-# Version last updated: 4.4.5
+# Version last updated: 4.6.1
 # Overwrite vanilla lm_imbued_army (Mimetic Strike Force) to widen the non-infernal pop bypass.
 # Adds trait_mechanical so synth-ascended (and individualist-machine) galvanic empires can recruit.
 lm_imbued_army = {
@@ -34,7 +34,7 @@ lm_imbued_army = {
 		base = 10
 		modifier = {
 			factor = 5
-			has_ethic = ethic_fanatic_xenophobe
+			is_fanatic_xenophobe = yes
 		}
 		modifier = {
 			factor = 2

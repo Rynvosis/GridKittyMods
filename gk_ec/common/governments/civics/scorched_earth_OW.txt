@@ -1,4 +1,4 @@
-# Version last updated: 4.5.2
+# Version last updated: 4.6.1
 # Overwrite vanilla Scorched Earth so any empire with a Volcanic homeworld can take it,
 # not just the INF species class. The regular variant already adds pc_volcanic to the
 # homeworld picker; the hive variant did not, so those lines are copied across.
@@ -21,11 +21,13 @@ civic_scorched_earth = {
 				text = civic_tooltip_xenophobe
 				value = ethic_xenophobe
 				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
 			}
 			NOR = {
 				text = civic_tooltip_not_pacifist
 				value = ethic_pacifist
 				value = ethic_fanatic_pacifist
+				value = ethic_absolute_pacifist
 			}
 		}
 		civics = {
