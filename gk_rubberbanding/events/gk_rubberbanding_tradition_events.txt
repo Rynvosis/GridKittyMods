@@ -22,6 +22,11 @@ event = {
 	is_triggered_only = yes
 	hide_window = yes
 	immediate = {
+		# the score reads this before an empire's first tradition pick sets it
+		every_playable_country = {
+			limit = { NOT = { is_variable_set = gkrb_trad_unlocked_count } }
+			set_variable = { which = gkrb_trad_unlocked_count value = 0 }
+		}
 		inline_script = { script = gk_rubberbanding/pipeline TYPE = trad MULT_BEHIND = gkrb_mult MULT_AHEAD = gkrb_mult }
 	}
 }
